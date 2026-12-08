@@ -59,14 +59,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint/config-array@npm:^0.23.6":
-  version: 0.23.6
-  resolution: "@eslint/config-array@npm:0.23.6"
+"@eslint/config-array@npm:^0.23.7":
+  version: 0.23.7
+  resolution: "@eslint/config-array@npm:0.23.7"
   dependencies:
     "@eslint/object-schema": "npm:^3.0.5"
     debug: "npm:^4.3.1"
     minimatch: "npm:^11.0.5"
-  checksum: 10c0/adf798a55b4f58e1db954347633ca2c07c51d413590f274f77d1d94d3413de3d321e3558e313f616a822cb76d90e9c378ec6dd2f49b3e51a2070e61f4405f2ae
+  checksum: 10c0/56e601428716fd32f74b5e32c41eaa5264cab013fadbf679bbae55b954bb1b58f7c2f0c552eeccfca4bcb4de6e458e65fa1325ef8c7e59f857b095893c56da80
   languageName: node
   linkType: hard
 
@@ -457,56 +457,56 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@x402/core@npm:2.32.0, @x402/core@npm:~2.32.0":
-  version: 2.32.0
-  resolution: "@x402/core@npm:2.32.0"
+"@x402/core@npm:2.33.0, @x402/core@npm:~2.33.0":
+  version: 2.33.0
+  resolution: "@x402/core@npm:2.33.0"
   dependencies:
     zod: "npm:^4.6.6"
-  checksum: 10c0/f84412e9d41dc32880b81f8bd3493883a08ee69f983ad0e91a2f69fb99cbe946e4d7be3cbe1345450426581fea9584776f17415dd2da5d685ab52f7dcba65066
+  checksum: 10c0/cbc28f995f21a7aeac999cf878502e2718b43dfc811b1163fe54755c122707503c4576effd27cd9e399902c239514f60b540d8a204caa2a786ac3df6cf3ecf5c
   languageName: node
   linkType: hard
 
-"@x402/evm@npm:2.32.0":
-  version: 2.32.0
-  resolution: "@x402/evm@npm:2.32.0"
+"@x402/evm@npm:2.33.0":
+  version: 2.33.0
+  resolution: "@x402/evm@npm:2.33.0"
   dependencies:
-    "@x402/core": "npm:~2.32.0"
+    "@x402/core": "npm:~2.33.0"
     viem: "npm:^2.48.11"
     zod: "npm:^4.6.6"
-  checksum: 10c0/6f39c50b0564040fa6c1c6e29db318ba8963b6473b208d7c40979fb68f2231e56b150f484558aa66888309c7715a7a4ddb6f31d4e4ba0b58c0305999a1651660
+  checksum: 10c0/eb914622a76fb60afa80f1e76f33825b167c2b8f8afbd14b4ae372efc69a96516b5118056d112b294d45ff3789648005b4de6c06f4c5153632ae32107ef2eb18
   languageName: node
   linkType: hard
 
-"@x402/express@npm:2.32.0":
-  version: 2.32.0
-  resolution: "@x402/express@npm:2.32.0"
+"@x402/express@npm:2.33.0":
+  version: 2.33.0
+  resolution: "@x402/express@npm:2.33.0"
   dependencies:
-    "@x402/core": "npm:~2.32.0"
-    "@x402/extensions": "npm:~2.32.0"
+    "@x402/core": "npm:~2.33.0"
+    "@x402/extensions": "npm:~2.33.0"
   peerDependencies:
-    "@x402/paywall": ^2.32.0
+    "@x402/paywall": ^2.33.0
     express: ^4.22.3 || ^5.3.0
   peerDependenciesMeta:
     "@x402/paywall":
       optional: true
-  checksum: 10c0/dd8979b580ad395fa86c2c0938b25399ed6bdb8caaad88f3c8dac1f6679d81d0b93e07d10036578336a890e99353384b83163f9d3644efbb7b6641b57f27e599
+  checksum: 10c0/9613690109aafe635feb1a0088afa78ac90c4e3ae87a996873a091d3decfadc510c43c94d18ec92bcfface563549f50dc4fc1d0ae3ae06cf225dfc1b350b94a6
   languageName: node
   linkType: hard
 
-"@x402/extensions@npm:~2.32.0":
-  version: 2.32.0
-  resolution: "@x402/extensions@npm:2.32.0"
+"@x402/extensions@npm:~2.33.0":
+  version: 2.33.0
+  resolution: "@x402/extensions@npm:2.33.0"
   dependencies:
     "@noble/curves": "npm:^1.9.0"
     "@scure/base": "npm:^1.2.6"
     "@signinwithethereum/siwe": "npm:^4.1.0"
-    "@x402/core": "npm:~2.32.0"
+    "@x402/core": "npm:~2.33.0"
     ajv: "npm:^8.18.0"
     jose: "npm:^5.9.6"
     tweetnacl: "npm:^1.0.3"
     viem: "npm:^2.48.11"
     zod: "npm:^4.6.6"
-  checksum: 10c0/c7c049599e90903319bfa05037d99ebfc485fc0f07ff118b983ec94e355f6ac6f0f4eb2eadfb7a599e25dd0c98f43e895034c415023d6de0c77ee13784a0dbbf
+  checksum: 10c0/ce194ec349c49c33992d314b83a5386d10f0e3fd6d9ae44f3da207574543560eb4428b05612fcf277979445650d67f576741f766eab88e6b570ca230824bddf5
   languageName: node
   linkType: hard
 
@@ -954,14 +954,14 @@ __metadata:
     "@iarna/toml": "npm:2.2.5"
     "@opencode-ai/plugin": "npm:1.4.17"
     "@types/node": "npm:26.6.11"
-    "@x402/core": "npm:2.32.0"
-    "@x402/evm": "npm:2.32.0"
-    "@x402/express": "npm:2.32.0"
+    "@x402/core": "npm:2.33.0"
+    "@x402/evm": "npm:2.33.0"
+    "@x402/express": "npm:2.33.0"
     ajv: "npm:8.20.0"
     c8: "npm:11.0.0"
-    eslint: "npm:10.15.0"
+    eslint: "npm:10.16.0"
     express: "npm:4.22.3"
-    globals: "npm:17.14.0"
+    globals: "npm:17.15.0"
     js-yaml: "npm:5.5.0"
     jsonc-parser: "npm:3.3.1"
     markdownlint-cli: "npm:0.50.1"
@@ -1102,13 +1102,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:10.15.0":
-  version: 10.15.0
-  resolution: "eslint@npm:10.15.0"
+"eslint@npm:10.16.0":
+  version: 10.16.0
+  resolution: "eslint@npm:10.16.0"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.8.0"
     "@eslint-community/regexpp": "npm:^4.12.2"
-    "@eslint/config-array": "npm:^0.23.6"
+    "@eslint/config-array": "npm:^0.23.7"
     "@eslint/config-helpers": "npm:^0.7.0"
     "@eslint/core": "npm:^1.2.1"
     "@eslint/plugin-kit": "npm:^0.7.3"
@@ -1143,7 +1143,7 @@ __metadata:
       optional: true
   bin:
     eslint: bin/eslint.js
-  checksum: 10c0/81775d3bc273007b3b6f08d114f57b0c83527e8ebbb89674726bbd29b66883a6fef016a0271e05014a067d1c1079514c5523df96b86740fdfe65ef56abacb030
+  checksum: 10c0/64e67dc2e943a596987f4f7ed721b0de5fdc3dcbfbeef64866c6415bf3d21d0a69a0b0d9e26b4092e295a5020f6f3ddd8e98d074e25e6528e53288e5dc48f771
   languageName: node
   linkType: hard
 
@@ -1451,10 +1451,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:17.14.0":
-  version: 17.14.0
-  resolution: "globals@npm:17.14.0"
-  checksum: 10c0/422d17c24e87170d4aa566b97a53339ae451c2f4d78512594a7ca951cdb939bc4a85c10071e6dcf77ca63de48713a77f2e71eb9214e44880233dff2090e92731
+"globals@npm:17.15.0":
+  version: 17.15.0
+  resolution: "globals@npm:17.15.0"
+  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
   languageName: node
   linkType: hard
 
