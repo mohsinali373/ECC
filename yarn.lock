@@ -441,12 +441,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:26.6.11":
-  version: 26.6.11
-  resolution: "@types/node@npm:26.6.11"
+"@types/node@npm:26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
   languageName: node
   linkType: hard
 
@@ -457,56 +457,56 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@x402/core@npm:2.33.0, @x402/core@npm:~2.33.0":
-  version: 2.33.0
-  resolution: "@x402/core@npm:2.33.0"
+"@x402/core@npm:2.34.0, @x402/core@npm:~2.34.0":
+  version: 2.34.0
+  resolution: "@x402/core@npm:2.34.0"
   dependencies:
     zod: "npm:^4.6.6"
-  checksum: 10c0/cbc28f995f21a7aeac999cf878502e2718b43dfc811b1163fe54755c122707503c4576effd27cd9e399902c239514f60b540d8a204caa2a786ac3df6cf3ecf5c
+  checksum: 10c0/15aa95d286d586af4bf5d77cf1906df4d01b5f027231c5ab96f2889c1503a1b87aaeea05c05f3582f9e481646759b5d514f08a616c6bef900c8f11cf9d432eaf
   languageName: node
   linkType: hard
 
-"@x402/evm@npm:2.33.0":
-  version: 2.33.0
-  resolution: "@x402/evm@npm:2.33.0"
+"@x402/evm@npm:2.34.0":
+  version: 2.34.0
+  resolution: "@x402/evm@npm:2.34.0"
   dependencies:
-    "@x402/core": "npm:~2.33.0"
+    "@x402/core": "npm:~2.34.0"
     viem: "npm:^2.48.11"
     zod: "npm:^4.6.6"
-  checksum: 10c0/eb914622a76fb60afa80f1e76f33825b167c2b8f8afbd14b4ae372efc69a96516b5118056d112b294d45ff3789648005b4de6c06f4c5153632ae32107ef2eb18
+  checksum: 10c0/6034ec3500d232f38246c2a9246fad3f8ad0815ef6ed410091e0c6c5f63227acf9c0ad41bf538a9cfa91b4acfae6e1e061336e4e3c90289f8c8215ce29f6b276
   languageName: node
   linkType: hard
 
-"@x402/express@npm:2.33.0":
-  version: 2.33.0
-  resolution: "@x402/express@npm:2.33.0"
+"@x402/express@npm:2.34.0":
+  version: 2.34.0
+  resolution: "@x402/express@npm:2.34.0"
   dependencies:
-    "@x402/core": "npm:~2.33.0"
-    "@x402/extensions": "npm:~2.33.0"
+    "@x402/core": "npm:~2.34.0"
+    "@x402/extensions": "npm:~2.34.0"
   peerDependencies:
-    "@x402/paywall": ^2.33.0
+    "@x402/paywall": ^2.34.0
     express: ^4.22.3 || ^5.3.0
   peerDependenciesMeta:
     "@x402/paywall":
       optional: true
-  checksum: 10c0/9613690109aafe635feb1a0088afa78ac90c4e3ae87a996873a091d3decfadc510c43c94d18ec92bcfface563549f50dc4fc1d0ae3ae06cf225dfc1b350b94a6
+  checksum: 10c0/f037d27996a879f30908b1f60ccb66b210902e47a46921814201bcc52d1547f33c53636282b9095288101e69f17c75c1eb66aea0f61bdb0bd687b9977fe846fe
   languageName: node
   linkType: hard
 
-"@x402/extensions@npm:~2.33.0":
-  version: 2.33.0
-  resolution: "@x402/extensions@npm:2.33.0"
+"@x402/extensions@npm:~2.34.0":
+  version: 2.34.0
+  resolution: "@x402/extensions@npm:2.34.0"
   dependencies:
     "@noble/curves": "npm:^1.9.0"
     "@scure/base": "npm:^1.2.6"
     "@signinwithethereum/siwe": "npm:^4.1.0"
-    "@x402/core": "npm:~2.33.0"
+    "@x402/core": "npm:~2.34.0"
     ajv: "npm:^8.18.0"
     jose: "npm:^5.9.6"
     tweetnacl: "npm:^1.0.3"
     viem: "npm:^2.48.11"
     zod: "npm:^4.6.6"
-  checksum: 10c0/ce194ec349c49c33992d314b83a5386d10f0e3fd6d9ae44f3da207574543560eb4428b05612fcf277979445650d67f576741f766eab88e6b570ca230824bddf5
+  checksum: 10c0/eb27dfbacf5e99a18c8f61810f1bd8cd841042eb8ce9e118409f1546432499e8e4b9a0429a1a2edda696bbfea7dbbb31050ec01b8aa7c8c08c1b94c117237774
   languageName: node
   linkType: hard
 
@@ -953,16 +953,16 @@ __metadata:
     "@eslint/js": "npm:9.39.2"
     "@iarna/toml": "npm:2.2.5"
     "@opencode-ai/plugin": "npm:1.4.17"
-    "@types/node": "npm:26.6.11"
-    "@x402/core": "npm:2.33.0"
-    "@x402/evm": "npm:2.33.0"
-    "@x402/express": "npm:2.33.0"
+    "@types/node": "npm:26.6.12"
+    "@x402/core": "npm:2.34.0"
+    "@x402/evm": "npm:2.34.0"
+    "@x402/express": "npm:2.34.0"
     ajv: "npm:8.20.0"
     c8: "npm:11.0.0"
     eslint: "npm:10.16.0"
     express: "npm:4.22.3"
     globals: "npm:17.15.0"
-    js-yaml: "npm:5.5.0"
+    js-yaml: "npm:5.6.0"
     jsonc-parser: "npm:3.3.1"
     markdownlint-cli: "npm:0.50.1"
     sql.js: "npm:1.17.0"
@@ -1708,14 +1708,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:5.5.0":
-  version: 5.5.0
-  resolution: "js-yaml@npm:5.5.0"
+"js-yaml@npm:5.6.0":
+  version: 5.6.0
+  resolution: "js-yaml@npm:5.6.0"
   dependencies:
     argparse: "npm:^3.0.3"
   bin:
     js-yaml: bin/js-yaml.mjs
-  checksum: 10c0/311619f44dd788657e9b81d4b5c60ff367441f364045e3796bc604a41f25819852748fb173ae82f2553d53cb609d7fdb79e0a74148892cb2c085eebe91839b53
+  checksum: 10c0/ce17a1209c69bdba8725dda4e9a2067eba89461dda23ed24cdfec7dab968b39e5fe1610c5d3cf2ab28588a2c93744ca270bbeb6f50dc618f076e5bd10c94e7fd
   languageName: node
   linkType: hard
 
