@@ -7,6 +7,10 @@ const {
   createManagedOperation,
   createManagedScaffoldOperation,
   normalizeRelativePath,
+<<<<<<< HEAD
+=======
+  withAntigravityRuleTrigger,
+>>>>>>> upstream/main
 } = require('./helpers');
 const { buildAntigravityHooksConfig } = require('../antigravity-hooks');
 const { buildAntigravityMcpConfig, planAntigravityMemoryRuntime } = require('../antigravity-mcp');
@@ -25,14 +29,31 @@ const SUPPORTED_SOURCE_PREFIXES = [
   '.mcp.json',
 ];
 
+<<<<<<< HEAD
 function supportsAntigravitySourcePath(sourceRelativePath) {
   const normalizedPath = normalizeRelativePath(sourceRelativePath);
   if (normalizedPath.split('/').includes('..')) return false;
   return SUPPORTED_SOURCE_PREFIXES.some(prefix => (
+=======
+// Match the declared detector closure without importing unrelated CLI scripts.
+const DETECTOR_SOURCE_PATHS = new Set([
+  'scripts/setup-package-manager.js',
+  'scripts/lib/package-manager.js',
+  'scripts/lib/utils.js',
+  'scripts/lib/agent-data-home.js',
+  'scripts/lib/path-safety.js',
+]);
+
+function supportsAntigravitySourcePath(sourceRelativePath) {
+  const normalizedPath = normalizeRelativePath(sourceRelativePath);
+  if (normalizedPath.split('/').includes('..')) return false;
+  return DETECTOR_SOURCE_PATHS.has(normalizedPath) || SUPPORTED_SOURCE_PREFIXES.some(prefix => (
+>>>>>>> upstream/main
     normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`)
   ));
 }
 
+<<<<<<< HEAD
 // Rule packs live one level down (rules/common/, rules/python/, ...). The
 // top-level rules/README.md is installer documentation and stays inert.
 function isRulePackMarkdown(sourceRelativePath) {
@@ -46,6 +67,12 @@ function withAntigravityRuleTrigger(operation) {
   return isRulePackMarkdown(operation.sourceRelativePath)
     ? { ...operation, contentTransform: 'antigravity-rule-frontmatter' }
     : operation;
+=======
+function isTddSkillSourcePath(sourceRelativePath) {
+  return sourceRelativePath === 'skills'
+    || sourceRelativePath === 'skills/tdd-workflow'
+    || sourceRelativePath === 'skills/tdd-workflow/SKILL.md';
+>>>>>>> upstream/main
 }
 
 module.exports = createInstallTargetAdapter({
@@ -75,13 +102,29 @@ module.exports = createInstallTargetAdapter({
     };
     const targetRoot = adapter.resolveRoot(planningInput);
 
+<<<<<<< HEAD
     return modules.flatMap(module => {
+=======
+    const operations = modules.flatMap(module => {
+>>>>>>> upstream/main
       const paths = Array.isArray(module.paths) ? module.paths : [];
       const operations = paths
         .filter(supportsAntigravitySourcePath)
         .flatMap(sourceRelativePath => {
           const normalizedSourcePath = normalizeRelativePath(sourceRelativePath);
 
+<<<<<<< HEAD
+=======
+          if (DETECTOR_SOURCE_PATHS.has(normalizedSourcePath)) {
+            return [createManagedScaffoldOperation(
+              module.id,
+              normalizedSourcePath,
+              path.join(targetRoot, 'ecc', normalizedSourcePath),
+              'preserve-relative-path'
+            )];
+          }
+
+>>>>>>> upstream/main
           if (
             normalizedSourcePath === 'rules'
             || normalizedSourcePath.startsWith('rules/')
@@ -228,5 +271,26 @@ module.exports = createInstallTargetAdapter({
           path.join(targetRoot, 'scripts', 'antigravity', 'hook-bridge.js'), 'preserve-relative-path'),
       ] : operations;
     });
+<<<<<<< HEAD
+=======
+    const plannedSources = new Set(operations.map(operation => operation.sourceRelativePath));
+    const hasCompleteDetector = [...DETECTOR_SOURCE_PATHS].every(sourcePath => plannedSources.has(sourcePath));
+    const projectedOperations = hasCompleteDetector
+      ? operations.map(operation => (
+        isTddSkillSourcePath(operation.sourceRelativePath)
+          ? { ...operation, contentTransform: 'antigravity-workflow-paths' }
+          : operation
+      ))
+      : operations;
+    const detector = projectedOperations.find(operation => DETECTOR_SOURCE_PATHS.has(operation.sourceRelativePath));
+    if (!detector) return projectedOperations;
+    // Reuse the managed CommonJS boundary, including its ownership/lifecycle guards.
+    return [...projectedOperations, createManagedScaffoldOperation(
+      detector.moduleId,
+      'manifests/install-assets/commonjs-scripts-package.json',
+      path.join(targetRoot, 'ecc', 'scripts', 'package.json'),
+      'preserve-relative-path'
+    )];
+>>>>>>> upstream/main
   },
 });

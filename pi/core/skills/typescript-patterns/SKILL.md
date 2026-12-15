@@ -114,6 +114,7 @@ export function formatUser(user: User): string {
 
 ## Type Design
 
+<<<<<<< HEAD
 ### Interfaces vs. Type Aliases
 
 `interface` for object shapes that may be extended or implemented; `type` for unions, intersections, tuples, mapped types, and utility types. Prefer string-literal unions over `enum` unless you need runtime value enumeration or interop with code that requires it.
@@ -211,6 +212,11 @@ export async function fetchWithRetry(url: string, options: FetchOptions = {}): P
   // ...
 }
 ```
+=======
+Interfaces for extensible object shapes, type aliases for unions and mapped types, discriminated unions for state machines, brands for nominal safety, generics for caller-dependent types, and options objects for multi-knob functions.
+
+The rules with code examples are in [references/type-design.md](references/type-design.md).
+>>>>>>> upstream/main
 
 ## Narrowing and Runtime Safety
 
@@ -511,6 +517,7 @@ Pure, expensive derivations belong behind a cache if they repeat with the same i
 
 ## Type-Level Testing
 
+<<<<<<< HEAD
 ### Assert the Types, Not Just the Runtime
 
 Behavior tests prove runtime behavior; dedicated type tests lock in the public API contract. A type that silently loosens is a regression.
@@ -535,6 +542,11 @@ const statusByAction = {
   close: 'closed'
 } as const satisfies Record<Action, Status>
 ```
+=======
+Runtime tests do not catch a public type that silently loosens. Assert types with `expectTypeOf`, and use `satisfies` to validate a value's shape without widening literal types.
+
+Examples are in [references/type-level-testing.md](references/type-level-testing.md).
+>>>>>>> upstream/main
 
 ## TypeScript Tooling Integration
 

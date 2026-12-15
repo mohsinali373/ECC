@@ -61,6 +61,10 @@ function convertWindowsPathToWSL(windowsPath) {
 const PLATFORM_SOURCE_PATH_OWNERS = Object.freeze({
   '.claude-plugin': 'claude',
   '.codex': 'codex',
+<<<<<<< HEAD
+=======
+  '.continue': 'continue',
+>>>>>>> upstream/main
   '.cursor': 'cursor',
   '.gemini': 'gemini',
   '.hermes': 'hermes',
@@ -490,6 +494,26 @@ function createInstallTargetAdapter(config) {
   return Object.freeze(adapter);
 }
 
+<<<<<<< HEAD
+=======
+// Rule packs live one level down (rules/common/, rules/python/, ...). The
+// top-level rules/README.md is installer documentation and stays inert.
+function isRulePackMarkdown(sourceRelativePath) {
+  const segments = normalizeRelativePath(sourceRelativePath).split('/');
+  return segments[0] === 'rules'
+    && segments.length >= 3
+    && /\.md$/i.test(segments[segments.length - 1]);
+}
+
+// Antigravity skips rule files whose frontmatter has no activation trigger,
+// so every Antigravity target routes rule packs through the rule transform.
+function withAntigravityRuleTrigger(operation) {
+  return isRulePackMarkdown(operation.sourceRelativePath)
+    ? { ...operation, contentTransform: 'antigravity-rule-frontmatter' }
+    : operation;
+}
+
+>>>>>>> upstream/main
 module.exports = {
   HOME_INSTALL_EXCLUDED_SOURCE_PATHS,
   isExcludedSourcePath,
@@ -512,6 +536,10 @@ module.exports = {
   listRelativeFiles,
   normalizeRelativePath,
   planClaudeHooksOperations,
+<<<<<<< HEAD
+=======
+  withAntigravityRuleTrigger,
+>>>>>>> upstream/main
   isWSL,
   resetWSLDetection,
   setWSLForTesting,

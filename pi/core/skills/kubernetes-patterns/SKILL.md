@@ -9,6 +9,18 @@ metadata:
 
 Production-grade Kubernetes patterns for deploying, managing, and debugging workloads reliably.
 
+<<<<<<< HEAD
+=======
+Long manifests and command lists live in `references/`, so this file stays under the 500-line skill limit. Read only the reference you need:
+
+- [references/deployment-template.md](references/deployment-template.md) - full production Deployment manifest
+- [references/rbac.md](references/rbac.md) - least-privilege ServiceAccount, Role, and RoleBinding
+- [references/autoscaling.md](references/autoscaling.md) - HPA and PodDisruptionBudget
+- [references/networking.md](references/networking.md) - Service types and TLS Ingress
+- [references/configmaps-and-secrets.md](references/configmaps-and-secrets.md) - ConfigMap, Secret, and external secret handling
+- [references/kubectl-debugging.md](references/kubectl-debugging.md) - kubectl cheatsheet, common errors, pod churn triage
+
+>>>>>>> upstream/main
 ## When to Activate
 
 - Writing Kubernetes manifests (Deployments, Services, Ingress, Jobs)
@@ -28,6 +40,7 @@ Production-grade Kubernetes patterns for deploying, managing, and debugging work
 
 This skill provides **copy-pasteable, production-grade YAML patterns** and **kubectl debugging commands** organized by task:
 
+<<<<<<< HEAD
 1. **Deployment template** — A fully configured production `Deployment` with security context, rolling update strategy, all three probe types, resource limits, and environment injection from ConfigMap/Secret.
 2. **Probes** — Decision table for startup vs liveness vs readiness, with correct `failureThreshold × periodSeconds` math.
 3. **Services & Ingress** — ClusterIP, LoadBalancer, and TLS Ingress patterns with cert-manager annotations.
@@ -38,6 +51,18 @@ This skill provides **copy-pasteable, production-grade YAML patterns** and **kub
 8. **Jobs & CronJobs** — One-off and scheduled workload patterns with correct `restartPolicy`.
 9. **kubectl cheatsheet** — Logs, exec, rollback, port-forward, dry-run, common error diagnosis, and pod churn (eviction) triage.
 10. **Anti-patterns & checklist** — What NOT to do, and a security/reliability/observability checklist.
+=======
+1. **Deployment skeleton** - A minimal production `Deployment` with security context, rolling update strategy, all three probe types, resource limits, and environment injection from a ConfigMap. The full manifest, which also reads a Secret, is in `references/deployment-template.md`.
+2. **Probes** - Decision table for startup vs liveness vs readiness, with correct `failureThreshold × periodSeconds` math.
+3. **Services & Ingress** - ClusterIP, LoadBalancer, and TLS Ingress patterns with cert-manager annotations (`references/networking.md`).
+4. **ConfigMaps & Secrets** - `envFrom`, file-mount, and external secrets guidance (`references/configmaps-and-secrets.md`).
+5. **Resource management** - Requests vs limits rules of thumb by workload type (web API, JVM, worker, sidecar).
+6. **RBAC** - Least-privilege ServiceAccount → Role → RoleBinding chain (`references/rbac.md`).
+7. **HPA & PDB** - Autoscaling and node-drain safety configurations (`references/autoscaling.md`).
+8. **Jobs & CronJobs** - One-off and scheduled workload patterns with correct `restartPolicy`.
+9. **kubectl cheatsheet** - Logs, exec, rollback, port-forward, dry-run, common error diagnosis, and pod churn (eviction) triage (`references/kubectl-debugging.md`).
+10. **Anti-patterns & checklist** - What NOT to do, and a security/reliability/observability checklist.
+>>>>>>> upstream/main
 
 ## Examples
 
@@ -45,18 +70,48 @@ See the sections below for complete, runnable examples. Quick references:
 
 | Task | Jump to |
 |------|---------|
+<<<<<<< HEAD
 | Full production Deployment YAML | [Core Workload Patterns](#core-workload-patterns) |
 | Probe configuration | [Probes](#probes--liveness-readiness-startup) |
 | RBAC least-privilege setup | [RBAC](#rbac--roles-and-serviceaccounts) |
 | Debug a CrashLoopBackOff | [kubectl Debugging Cheatsheet](#kubectl-debugging-cheatsheet) |
 | Pods replaced with zero restarts | [Pod churn triage](#pods-replaced-with-zero-restarts-churn) |
 | Autoscaling | [HPA](#horizontal-pod-autoscaler-hpa) |
+=======
+| Minimal production Deployment | [Core Workload Patterns](#core-workload-patterns) |
+| Full production Deployment manifest | [deployment-template.md](references/deployment-template.md) |
+| Probe configuration | [Probes](#probes--liveness-readiness-startup) |
+| Service and Ingress manifests | [networking.md](references/networking.md) |
+| ConfigMaps and Secrets | [configmaps-and-secrets.md](references/configmaps-and-secrets.md) |
+| RBAC least-privilege setup | [rbac.md](references/rbac.md) |
+| Autoscaling and PDBs | [autoscaling.md](references/autoscaling.md) |
+| Debug a CrashLoopBackOff | [kubectl-debugging.md](references/kubectl-debugging.md) |
+| Pods replaced with zero restarts | [kubectl-debugging.md](references/kubectl-debugging.md#pods-replaced-with-zero-restarts-churn) |
+>>>>>>> upstream/main
 
 ---
 
 ## Core Workload Patterns
 
+<<<<<<< HEAD
 ### Deployment — Production Template
+=======
+### Deployment - Production Skeleton
+
+Minimum production shape. The full manifest, with every section commented, is in
+[references/deployment-template.md](references/deployment-template.md).
+
+Create the `my-app-sa` ServiceAccount first with Pattern A in
+[references/rbac.md](references/rbac.md), and the `my-app-config` ConfigMap with
+[references/configmaps-and-secrets.md](references/configmaps-and-secrets.md).
+Without them the Pods are not created or their containers do not start.
+
+Workloads that call the Kubernetes API (operators, controllers, config watchers)
+need a token. Follow Pattern B in [references/rbac.md](references/rbac.md), which
+sets `automountServiceAccountToken: true` on the Pod spec. The Pod-level value
+overrides the ServiceAccount setting, so the `false` below must be changed for
+those workloads.
+>>>>>>> upstream/main
 
 ```yaml
 apiVersion: apps/v1
@@ -64,6 +119,7 @@ kind: Deployment
 metadata:
   name: my-app
   namespace: my-namespace
+<<<<<<< HEAD
   labels:
     app: my-app
     version: "1.0.0"
@@ -77,17 +133,36 @@ spec:
     rollingUpdate:
       maxSurge: 1          # Allow 1 extra pod during update
       maxUnavailable: 0    # Never reduce below desired count
+=======
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: my-app
+>>>>>>> upstream/main
   template:
     metadata:
       labels:
         app: my-app
+<<<<<<< HEAD
         version: "1.0.0"
     spec:
       # Security context at pod level
+=======
+    spec:
+      serviceAccountName: my-app-sa
+      automountServiceAccountToken: false
+>>>>>>> upstream/main
       securityContext:
         runAsNonRoot: true
         runAsUser: 1001
         fsGroup: 1001
+<<<<<<< HEAD
 
       # Graceful shutdown
       terminationGracePeriodSeconds: 30
@@ -102,6 +177,14 @@ spec:
               protocol: TCP
 
           # Resource requests AND limits are both required
+=======
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: my-app
+          image: ghcr.io/org/my-app:1.0.0
+          ports:
+            - containerPort: 8080
+>>>>>>> upstream/main
           resources:
             requests:
               cpu: "100m"
@@ -109,16 +192,23 @@ spec:
             limits:
               cpu: "500m"
               memory: "256Mi"
+<<<<<<< HEAD
 
           # Container security context
+=======
+>>>>>>> upstream/main
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
+<<<<<<< HEAD
               drop:
                 - ALL
 
           # Probes (see Probes section below)
+=======
+              drop: [ALL]
+>>>>>>> upstream/main
           startupProbe:
             httpGet:
               path: /health
@@ -129,13 +219,17 @@ spec:
             httpGet:
               path: /health
               port: 8080
+<<<<<<< HEAD
             initialDelaySeconds: 0
+=======
+>>>>>>> upstream/main
             periodSeconds: 30
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /ready
               port: 8080
+<<<<<<< HEAD
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 2
@@ -156,6 +250,16 @@ spec:
             - name: tmp
               mountPath: /tmp
 
+=======
+            periodSeconds: 10
+            failureThreshold: 2
+          envFrom:
+            - configMapRef:
+                name: my-app-config
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+>>>>>>> upstream/main
       volumes:
         - name: tmp
           emptyDir: {}
@@ -212,6 +316,7 @@ livenessProbe:
 
 ## Services and Ingress
 
+<<<<<<< HEAD
 ### Service Types
 
 ```yaml
@@ -269,11 +374,17 @@ spec:
                 port:
                   number: 80
 ```
+=======
+**ClusterIP** is the default and stays internal. **LoadBalancer** exposes the service externally on cloud providers. **Ingress** terminates TLS and routes by host and path, so set `ingressClassName` and point `cert-manager.io/cluster-issuer` at your issuer.
+
+Field-level manifests for all three are in [references/networking.md](references/networking.md).
+>>>>>>> upstream/main
 
 ---
 
 ## ConfigMaps and Secrets
 
+<<<<<<< HEAD
 ### ConfigMap — Non-sensitive configuration
 
 ```yaml
@@ -331,6 +442,11 @@ data:
 ```
 
 > **Important:** Raw Kubernetes Secrets are only base64-encoded, not encrypted at rest unless your cluster has encryption configured. Use [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) or [External Secrets Operator](https://external-secrets.io) for production.
+=======
+Use `envFrom` or a file mount for non-sensitive configuration. Raw `Secret` values are only base64-encoded, not encrypted. Sealed Secrets and the External Secrets Operator protect the source manifest, but the resulting Secret still needs cluster encryption at rest in production.
+
+Manifests and CLI examples are in [references/configmaps-and-secrets.md](references/configmaps-and-secrets.md).
+>>>>>>> upstream/main
 
 ---
 
@@ -372,6 +488,7 @@ resources:
 
 ---
 
+<<<<<<< HEAD
 ## RBAC — Roles and ServiceAccounts
 
 ### Principle of Least Privilege
@@ -510,6 +627,21 @@ spec:
     matchLabels:
       app: my-app
 ```
+=======
+## RBAC - Roles and ServiceAccounts
+
+Most apps should run under a dedicated ServiceAccount with `automountServiceAccountToken: false` and no Role at all. When the app does call the Kubernetes API, bind a namespace-scoped `Role` that grants only the required verbs, and restrict Secret access with `resourceNames`.
+
+The full least-privilege chain is in [references/rbac.md](references/rbac.md).
+
+---
+
+## Autoscaling (HPA and PDB)
+
+HPA scales on the utilization of `resources.requests`, so requests must be set on every container. Use `minReplicas: 2` or higher for production. A PodDisruptionBudget keeps enough replicas available during node drains and other voluntary evictions; it does not limit rolling updates, which the Deployment strategy controls. Never set `minAvailable: 0`.
+
+Both configurations are in [references/autoscaling.md](references/autoscaling.md).
+>>>>>>> upstream/main
 
 ---
 
@@ -591,6 +723,7 @@ spec:
 
 ---
 
+<<<<<<< HEAD
 ## kubectl Debugging Cheatsheet
 
 ```bash
@@ -670,6 +803,13 @@ gcloud logging read 'protoPayload.methodName="io.k8s.core.v1.pods.eviction.creat
 # A descheduler CronJob logs the plugin behind each eviction
 kubectl logs -n kube-system job/<descheduler-job> | grep "Evicted pod"
 ```
+=======
+## Debugging
+
+Start with `kubectl describe pod` and `kubectl logs --previous`, then check `kubectl get events`. CrashLoopBackOff, ImagePullBackOff, pending pods, and OOMKilled each have a distinct signature, listed with the exact commands in [references/kubectl-debugging.md](references/kubectl-debugging.md).
+
+Pods replaced with zero restarts are a separate failure class: compare Pod UID and `creationTimestamp`, then confirm with the audit log or node age. The triage table and log queries are in the same reference file.
+>>>>>>> upstream/main
 
 ---
 

@@ -3,13 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://www.star-history.com/mohsinali373/ECC">
+
+  <a href="https://www.star-history.com/mohsinali373/ecc">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=mohsinali373/ECC&type=trending&theme=dark" />
       <img src="https://api.star-history.com/badge?repo=mohsinali373/ECC&type=trending" alt="GitHub Trending Repository of the Day" height="46" />
     </picture>
   </a>
-  <a href="https://www.star-history.com/mohsinali373/ECC">
+  <a href="https://www.star-history.com/mohsinali373/ecc">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=mohsinali373/ECC&type=rank&theme=dark" />
       <img src="https://api.star-history.com/badge?repo=mohsinali373/ECC&type=rank" alt="Star History Global Rank" height="46" />
@@ -46,6 +47,7 @@
 </p>
 
 <p align="center">
+
   <a href="https://github.com/mohsinali373/ECC"><img src="https://img.shields.io/github/stars/mohsinali373/ECC?style=flat" alt="GitHub stars" /></a>
   <a href="https://github.com/mohsinali373/ECC/forks"><img src="https://img.shields.io/github/forks/mohsinali373/ECC?style=flat" alt="GitHub forks" /></a>
   <a href="https://github.com/mohsinali373/ECC/graphs/contributors"><img src="https://img.shields.io/github/contributors/mohsinali373/ECC?style=flat" alt="Contributors" /></a>
@@ -68,6 +70,7 @@
 </p>
 
 > [!WARNING]
+
 > **Official sources only.** Install ECC only from verified channels: the GitHub repository [github.com/mohsinali373/ECC](https://github.com/mohsinali373/ECC), the npm packages [`ecc-universal`](https://www.npmjs.com/package/ecc-universal) and [`ecc-agentshield`](https://www.npmjs.com/package/ecc-agentshield), the [GitHub App](https://github.com/apps/ecc-tools), the plugin slug `ecc@ecc`, and the project website [ecc.tools](https://ecc.tools). Third-party re-uploads and unofficial mirrors are not maintained or reviewed by the project and may contain malware.
 
 ## Install with Claude Code
@@ -86,7 +89,8 @@ Use the [guided setup](#install-ecc) or [native plugin commands](#claude-code-de
   <sub><a href="https://github.com/apps/ecc-tools">Install free</a> · <a href="https://ecc.tools/pricing">Private repos from $19/seat/mo</a></sub>
 </td>
 <td width="33%" align="center">
-  <a href="https://github.com/mohsinali373">
+
+  <a href="https://github.com/sponsors/mohsinali373">
     <img src="assets/images/community/heart.svg" height="42" alt="" /><br />
     <strong>Sponsor ECC</strong>
   </a><br />
@@ -104,7 +108,8 @@ Use the [guided setup](#install-ecc) or [native plugin commands](#claude-code-de
 
 </div>
 
-<sub>**OSS stays free.** This repo is MIT-licensed forever. Maintained by <a href="https://github.com/mohsinali373">Mohsin Ali</a>.</sub>
+
+<sub>**OSS stays free.** This repo is MIT-licensed forever. ECC Pro is the hosted GitHub App for private repos. <a href="https://github.com/sponsors/mohsinali373">Sponsors</a> and <a href="https://ecc.tools/pricing">Pro subscribers</a> fund the work. That's why a single maintainer ships weekly across 7 harnesses.</sub>
 
 <div align="center">
 
@@ -122,7 +127,8 @@ Use the [guided setup](#install-ecc) or [native plugin commands](#claude-code-de
 
 <sub><strong>Community sponsors:</strong> <a href="https://github.com/jasonwu513">@jasonwu513</a> · <a href="https://github.com/1anter">@1anter</a> · <a href="https://github.com/massimotodaro">@massimotodaro</a> · <a href="https://github.com/meadmccabe">@meadmccabe</a></sub>
 
-<sub><a href="https://github.com/mohsinali373"><strong>Become a Sponsor</strong></a> · <a href="SPONSORS.md">Sponsor Tiers</a> · <a href="SPONSORING.md">Sponsorship Program</a></sub>
+
+<sub><a href="https://github.com/sponsors/mohsinali373"><strong>Become a Sponsor</strong></a> · <a href="SPONSORS.md">Sponsor Tiers</a> · <a href="SPONSORING.md">Sponsorship Program</a></sub>
 
 </div>
 
@@ -130,7 +136,6 @@ Use the [guided setup](#install-ecc) or [native plugin commands](#claude-code-de
 
 # ECC
 
-> **Author / Maintainer:** [Mohsin Ali](https://github.com/mohsinali373)
 
 Your agent can write code, but ECC gives it a coordinated engineering system and toolbox: it plans before it builds, verifies changes with tests, reviews its own work from a fresh context, remembers what matters, and turns repeated wins into reusable skills and workflows.
 
@@ -156,7 +161,8 @@ Access to 72 agents, 328 skills, and 99 legacy command shims, plus hooks, rules,
 | AgentShield      |    Included | Scanning for prompts, hooks, MCP config, permissions, secrets, and agent files       |
 
 <p align="center">
-  <a href="https://www.star-history.com/mohsinali373/ECC">
+
+  <a href="https://www.star-history.com/mohsinali373/ecc">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mohsinali373/ECC&type=Date&theme=dark" />
       <img src="https://api.star-history.com/svg?repos=mohsinali373/ECC&type=Date" alt="Live star history chart for mohsinali373/ECC" width="100%" />
@@ -265,7 +271,8 @@ npx ecc-universal@2.2.3 doctor --target kimi
 
 Do not use `npx ecc-install --profile minimal --target claude`: `ecc-install` is a binary name inside `ecc-universal`, not a separately published npm package.
 
-ECC also ships advanced managed adapters for `cursor`, `antigravity`, `antigravity-home`, `gemini`, `opencode`, `codebuddy`, `joycode`, `qwen`, `zed`, `hermes`, `openclaw`, and `mistral-vibe`. Those targets still use their documented `ecc install --target ...` paths until each adapter has passed the guided collision, update, repair, and uninstall lifecycle matrix. Neither wizard silently installs into every detected harness.
+
+ECC also ships advanced managed adapters for `cursor`, `antigravity`, `antigravity-home`, `gemini`, `opencode`, `codebuddy`, `joycode`, `qwen`, `zed`, `hermes`, `openclaw`, `mistral-vibe`, and `continue`. Those targets still use their documented `ecc install --target ...` paths until each adapter has passed the guided collision, update, repair, and uninstall lifecycle matrix. Neither wizard silently installs into every detected harness.
 
 ### Pick one path only (per harness)
 
@@ -283,6 +290,7 @@ You can use ECC with Claude Code, Codex, and other harnesses at the same time. C
 
 If you already layered multiple installs and things look duplicated, skip straight to [Reset / Uninstall ECC](#reset--uninstall-ecc).
 
+
 **Install trouble?** Open the short [install or runtime problem form](https://github.com/mohsinali373/ECC/issues/new?template=install-problem.yml), or run `ecc feedback`. ECC never uploads diagnostics automatically.
 
 ### Claude Code details
@@ -290,6 +298,7 @@ If you already layered multiple installs and things look duplicated, skip straig
 Alternatively, run Claude Code's native plugin commands inside Claude Code:
 
 ```text
+
 /plugin marketplace add https://github.com/mohsinali373/ECC
 /plugin install ecc@ecc
 ```
@@ -303,6 +312,7 @@ After ECC is installed, `/ecc:configure-ecc` is the namespaced in-Claude reconfi
 Claude Code plugins cannot distribute `rules`, so add only the rule packs you actually want:
 
 ```bash
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 mkdir -p ~/.claude/rules/ecc
@@ -323,6 +333,7 @@ Add directly to your `~/.claude/settings.json`:
     "ecc": {
       "source": {
         "source": "github",
+
         "repo": "mohsinali373/ECC"
       }
     }
@@ -337,6 +348,7 @@ This gives you the same result as the two `/plugin` commands above.
 </details>
 
 <details>
+
 <summary><strong>Naming + migration note (ecc@ecc, mohsinali373/ECC, ecc-universal)</strong></summary>
 
 ECC has three public identifiers, and they are not interchangeable:
@@ -357,6 +369,7 @@ If your local Claude setup was wiped or reset, that does not mean you need to re
 Current Codex releases can install ECC as a native repo-marketplace plugin. The marketplace entry uses the repository root so Codex's cache receives the manifest together with all referenced skills, MCP configuration, hook runtime, scripts, and assets:
 
 ```bash
+
 codex plugin marketplace add mohsinali373/ECC
 codex plugin add ecc@ecc
 codex plugin list --json
@@ -368,6 +381,7 @@ Both add commands are idempotent. To refresh later, run `codex plugin marketplac
 The older `scripts/sync-ecc-to-codex.sh` path is a deprecated compatibility option for users who intentionally need copied and merged configuration in `~/.codex`; it is not required for the native plugin. New sync runs write an ownership manifest so cleanup can preserve modified user files. Run Codex once first so `~/.codex/config.toml` exists, then:
 
 ```bash
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 npm install
@@ -420,6 +434,7 @@ the [.qoder-plugin notes](.qoder-plugin/README.md) for the exact boundary.
 Clone ECC once, then choose the target that matches your harness:
 
 ```bash
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 ```
@@ -437,6 +452,8 @@ cd ECC
 | OpenClaw | `./install.sh --profile minimal --target openclaw` | Managed home-directory install |
 | Kimi Code CLI | `./install.sh --profile minimal --target kimi` | Project-local `.kimi-code/` install · [Get Kimi Code](https://www.kimi.ai/code?aff=ecc) |
 | Mistral Vibe | `./install.sh --target mistral-vibe --skills tdd-workflow` | Project-local `.vibe/skills/` install · [Mistral Vibe guide](docs/MISTRAL-VIBE-GUIDE.md) |
+
+| Continue CLI | `./install.sh --target continue --skills tdd-workflow` | Project-local `.continue/skills/` install · [Continue CLI guide](docs/CONTINUE-CLI-GUIDE.md) |
 | CodeBuddy | `./install.sh --profile minimal --target codebuddy` | Project-local `.codebuddy/` install |
 | JoyCode | `./install.sh --profile minimal --target joycode` | Project-local `.joycode/` install |
 | GitHub Copilot | `./install.sh --profile full --target copilot` | Installs skills to `.github/skills/` and agents to `.github/agents/` for Copilot CLI |
@@ -565,6 +582,7 @@ Rules are always-loaded context, so begin with `common` and one pack for the sta
 Use this only when you are intentionally skipping the plugin path:
 
 ```bash
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 ./install.sh --profile full --enable-hooks
@@ -573,6 +591,7 @@ cd ECC
 Windows:
 
 ```powershell
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 .\install.ps1 --profile full --enable-hooks
@@ -676,6 +695,7 @@ For a direct source-checkout uninstall:
 node scripts/uninstall.js --dry-run
 node scripts/uninstall.js
 ```
+
 
 If you are leaving, the uninstall command prints an optional [20-second feedback form](https://github.com/mohsinali373/ECC/issues/new?template=quick-feedback.yml). It is a public GitHub issue, never blocks uninstall, and ECC does not upload diagnostics. You can also run `ecc feedback` at any time to see the problem, feedback, and feature routes.
 
@@ -1325,6 +1345,7 @@ ECC's core Node.js CLI and managed installers run on **Windows, macOS, and Linux
 | Platform | Status | Current limitation |
 |---|---|---|
 | Linux | Supported core | Optional features may require Bash, Python, or provider-specific tools. |
+
 | macOS | Supported core | The standalone GAN shell path is not compatible with the system Bash 3.2 and currently has a score-parsing defect ([#2674](https://github.com/mohsinali373/ECC/issues/2674)). |
 | Windows + WSL | Supported core | WSL follows the Linux paths; Windows host integrations still vary by harness. |
 | Windows native | Supported with limitations | Continuous-learning v2's observer daemon and memory-vault writes have open native-Windows defects ([#2489](https://github.com/mohsinali373/ECC/issues/2489), [#2626](https://github.com/mohsinali373/ECC/issues/2626)). Shell-backed optional features require Git Bash/WSL or are unavailable. |
@@ -1338,6 +1359,7 @@ Treat `stable`, `beta`, `experimental`, and `instruction-only` below as capabili
 | Antigravity | Experimental native plugin adapter | Antigravity 2.0/IDE plugin (`~/.gemini/config/plugins/ecc`) or project `.agents/` | Profile-gated lifecycle hooks, rules, workflows, skills, and memory MCP. CLI 1.3.5 validates local import; authenticated native tool and Stop execution remain unverified. |
 | Qoder | Supported native plugin | Local plugin directory in Qoder CLI or ZIP upload in Qoder IDE | Loads the canonical skills, agents, commands, and MCP config; only the reviewed SessionStart hook is enabled, and Node.js 18+ must be on the non-interactive PATH. |
 | Cursor | Beta project adapter | Selective installer into `.cursor/` | Agent discovery varies by Cursor build; hook events use profile-gated dispatchers, but full Claude feature parity is not claimed. |
+
 | OpenCode | Beta built plugin | Build plugin, then selective installer | ECC ships a subset of the catalog; connect a provider and select a model in OpenCode ([#2617](https://github.com/mohsinali373/ECC/issues/2617)). |
 | GitHub Copilot Chat | Instruction-only | Checked-in instructions and prompt files | ECC hooks are not adapted. |
 | GitHub Copilot CLI | Beta project adapter | `--target copilot` places skills, adapted agents, and converted rules in `.github/` | ECC hooks and command shims are not installed by this target. |
@@ -1446,6 +1468,7 @@ Paths resolved under that root include:
 - `$ECC_AGENT_DATA_HOME/skills/learned/`: learned skills from evaluate-session
 - `$ECC_AGENT_DATA_HOME/session-aliases.json`: session aliases
 - `$ECC_AGENT_DATA_HOME/metrics/`: cost and activity metrics
+
 
 See [mohsinali373/ECC#2065](https://github.com/mohsinali373/ECC/issues/2065).
 </details>
@@ -1560,6 +1583,7 @@ ECC provides a supported native Codex marketplace plugin and repo-local configur
 
 ```bash
 # Recommended current install: add ECC's native plugin from the repo marketplace
+
 codex plugin marketplace add mohsinali373/ECC
 codex plugin add ecc@ecc
 codex plugin list --json
@@ -1745,6 +1769,7 @@ Because ECC ships a skill subset in `.agents/skills/`, a plain clone of this
 repository is picked up by Copilot CLI with no configuration at all:
 
 ```bash
+
 git clone https://github.com/mohsinali373/ECC.git && cd ECC
 copilot skill list
 # The inventory depends on the checkout and CLI version.
@@ -1759,6 +1784,7 @@ To check this with a temporary npm-distributed CLI, run the pinned build
 against a throwaway clone:
 
 ```bash
+
 git clone --depth 1 https://github.com/mohsinali373/ECC.git && cd ECC
 npx -y @github/copilot@1.0.82 skill list --json | jq '[.[] | select(.source=="project")] | length'
 # Count the current inventory rather than assuming a fixed total.
@@ -1979,12 +2005,14 @@ Claude Code v2.1+ **automatically loads** `hooks/hooks.json` from any installed 
 Duplicate hooks file detected: ./hooks/hooks.json resolves to already-loaded file
 ```
 
+
 **History:** This has caused repeated fix/revert cycles in this repo ([#29](https://github.com/mohsinali373/ECC/issues/29), [#52](https://github.com/mohsinali373/ECC/issues/52), [#103](https://github.com/mohsinali373/ECC/issues/103)). The behavior changed between Claude Code versions, leading to confusion. There is now a regression test to prevent this from being reintroduced.
 </details>
 
 ## Security
 
 Install ECC only from official sources:
+
 
 - GitHub repository: <https://github.com/mohsinali373/ECC>
 - Claude Code plugin: `ecc@ecc`
@@ -2087,9 +2115,9 @@ agentshield init
 
 **Output formats:** Terminal (color-graded A-F), JSON (CI pipelines), Markdown, HTML. Exit code 2 on critical findings for build gates.
 
-Use `/security-scan` in Claude Code to run it, or add to CI with the [GitHub Action](https://github.com/affaan-m/agentshield).
+Use `/security-scan` in Claude Code to run it, or add to CI with the [GitHub Action](https://github.com/mohsinali373/agentshield).
 
-[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+[GitHub](https://github.com/mohsinali373/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
 </details>
 
 <details>
@@ -2124,6 +2152,7 @@ For hook-specific checks, see the [hooks README](hooks/README.md).
 
 <details>
 <summary><strong>My hooks aren't working / "Duplicate hooks file" errors</strong></summary>
+
 
 **Do NOT add a `"hooks"` field to `.claude-plugin/plugin.json`.** Claude Code v2.1+ automatically loads `hooks/hooks.json` from installed plugins. Explicitly declaring it causes duplicate detection errors. See [#29](https://github.com/mohsinali373/ECC/issues/29), [#52](https://github.com/mohsinali373/ECC/issues/52), [#103](https://github.com/mohsinali373/ECC/issues/103).
 </details>
@@ -2178,13 +2207,15 @@ ECC Pro adds private-repo analysis, PR-triggered audits, AgentShield-backed scan
 <table>
 <tr>
 <td width="25%" align="center"><a href="https://ecc.tools/pricing"><strong>ECC Pro</strong><br /><sub>Hosted GitHub App for private repos</sub></a></td>
-<td width="25%" align="center"><a href="https://github.com/mohsinali373"><strong>Sponsor ECC</strong><br /><sub>Fund the OSS work</sub></a></td>
+
+<td width="25%" align="center"><a href="https://github.com/sponsors/mohsinali373"><strong>Sponsor ECC</strong><br /><sub>Fund the OSS work</sub></a></td>
 <td width="25%" align="center"><a href="https://github.com/mohsinali373/ECC/discussions"><strong>Community</strong><br /><sub>Q&amp;A, ideas, and Show and Tell</sub></a></td>
 <td width="25%" align="center"><a href="https://github.com/apps/ecc-tools"><strong>GitHub App</strong><br /><sub>PR audits and hosted workflows</sub></a></td>
 </tr>
 </table>
 
-[Become a sponsor](https://github.com/mohsinali373) | [Sponsor tiers](SPONSORS.md) | [Sponsorship program](SPONSORING.md)
+
+[Become a sponsor](https://github.com/sponsors/mohsinali373) | [Sponsor tiers](SPONSORS.md) | [Sponsorship program](SPONSORING.md)
 </details>
 
 <details>
@@ -2214,9 +2245,11 @@ The short version:
 
 ## Links
 
-- **Author:** [Mohsin Ali](https://github.com/mohsinali373)
-- **Repository:** [https://github.com/mohsinali373/ECC](https://github.com/mohsinali373/ECC)
-- **Security Guide:** [Security Guide](./the-security-guide.md)
+
+- **Shorthand Guide (Start Here):** [The Shorthand Guide to ECC](https://x.com/affaan/status/2012378465664745795)
+- **Longform Guide (Advanced):** [The Longform Guide to ECC](https://x.com/affaan/status/2014040193557471352)
+- **Security Guide:** [Security Guide](./the-security-guide.md) | [Thread](https://x.com/affaan/status/2033263813387223421)
+- **Follow:** [@affaan](https://x.com/affaan)
 
 ## License
 

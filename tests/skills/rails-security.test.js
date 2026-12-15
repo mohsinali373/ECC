@@ -1,8 +1,15 @@
 'use strict';
 
+<<<<<<< HEAD
 // Tests for the rails-security skill: the SKILL.md upload guidance must match what Rails
 // actually does. Assert the document's claims, then run the real Active Storage fixture so
 // the published example and its verified behavior share one source.
+=======
+// Tests for the rails-security skill: the upload guidance must match what Rails actually
+// does. Assert the documented claims in the reference, keep the SKILL.md summary honest,
+// then run the real Active Storage fixture so the published example and its verified
+// behavior share one source.
+>>>>>>> upstream/main
 
 const assert = require('assert');
 const fs = require('fs');
@@ -11,8 +18,21 @@ const { spawnSync } = require('child_process');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const skillPath = path.join(repoRoot, 'skills', 'rails-security', 'SKILL.md');
+<<<<<<< HEAD
 const fixturePath = path.join(repoRoot, 'tests', 'fixtures', 'rails-security', 'uploads.rb');
 const skill = fs.readFileSync(skillPath, 'utf8');
+=======
+const uploadReferencePath = path.join(
+  repoRoot,
+  'skills',
+  'rails-security',
+  'references',
+  'file-uploads.md'
+);
+const fixturePath = path.join(repoRoot, 'tests', 'fixtures', 'rails-security', 'uploads.rb');
+const skill = fs.readFileSync(skillPath, 'utf8');
+const uploadGuide = fs.readFileSync(uploadReferencePath, 'utf8');
+>>>>>>> upstream/main
 
 let passed = 0;
 let failed = 0;
@@ -40,6 +60,7 @@ console.log('\n=== Rails security skill tests ===\n');
 // ---- Skill document claims ---------------------------------------------
 
 test('upload guidance does not treat blob.content_type as byte evidence', () => {
+<<<<<<< HEAD
   assert.doesNotMatch(skill, /ALLOWED\.include\?\(\s*(file\.)?blob\.content_type\s*\)/);
   assert.doesNotMatch(skill, /identify unless .*identified\?/);
   assert.match(skill, /download_chunk\(blob\.key, 0\.\.\.8\)/);
@@ -58,6 +79,26 @@ test('upload guidance fails closed on an unavailable object', () => {
 test('upload guidance names both upload entry points', () => {
   assert.match(skill, /ActiveStorage::Blob\.create_and_upload!/);
   assert.match(skill, /ActiveStorage::Blob\.find_signed!/);
+=======
+  assert.doesNotMatch(uploadGuide, /ALLOWED\.include\?\(\s*(file\.)?blob\.content_type\s*\)/);
+  assert.doesNotMatch(uploadGuide, /identify unless .*identified\?/);
+  assert.match(uploadGuide, /download_chunk\(blob\.key, 0\.\.\.8\)/);
+});
+
+test('upload guidance states the declared-type fallback', () => {
+  assert.match(uploadGuide, /Marcel::MimeType\.for/);
+  assert.match(uploadGuide, /bytes match nothing known/);
+});
+
+test('upload guidance fails closed on an unavailable object', () => {
+  assert.match(uploadGuide, /blob\.service\.exist\?\(blob\.key\)/);
+  assert.match(uploadGuide, /could not be verified/);
+});
+
+test('upload guidance names both upload entry points', () => {
+  assert.match(uploadGuide, /ActiveStorage::Blob\.create_and_upload!/);
+  assert.match(uploadGuide, /ActiveStorage::Blob\.find_signed!/);
+>>>>>>> upstream/main
 });
 
 test('verification checklist matches the byte-level guidance', () => {
@@ -74,7 +115,11 @@ function uploadsModule(source) {
 }
 
 test('fixture verifier has not drifted from the published example', () => {
+<<<<<<< HEAD
   const documented = uploadsModule(skill);
+=======
+  const documented = uploadsModule(uploadGuide);
+>>>>>>> upstream/main
   const fixture = uploadsModule(fs.readFileSync(fixturePath, 'utf8'));
   assert.strictEqual(fixture, documented, 'fixture drifted from the skill');
 });

@@ -22,6 +22,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [],
@@ -53,6 +57,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [],
@@ -90,6 +98,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -178,6 +190,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -357,6 +373,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -388,6 +408,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -472,6 +496,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -503,6 +531,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -789,7 +821,11 @@
     {
       "id": "ito-compute",
       "kind": "skills",
+<<<<<<< HEAD
       "description": "Authenticated Itô GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
+=======
+      "description": "Authenticated It\u00f4 GPU inventory, RFQ, status, device revocation, and explicitly gated node-qualification workflows through the separately installed canonical CLI.",
+>>>>>>> upstream/main
       "paths": [
         "skills/ito-compute",
         "skills/ito-inference",
@@ -812,6 +848,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -844,7 +884,12 @@
         "zed",
         "hermes",
         "openclaw",
+<<<<<<< HEAD
         "kimi"
+=======
+        "kimi",
+        "kimi-home"
+>>>>>>> upstream/main
       ],
       "dependencies": [
         "platform-configs"
@@ -1444,6 +1489,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -1505,6 +1554,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [
@@ -1536,6 +1589,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal"
       ],
       "dependencies": [],
@@ -1567,6 +1624,10 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
+=======
+        "kimi-home",
+>>>>>>> upstream/main
         "adal",
         "codex",
         "gemini"

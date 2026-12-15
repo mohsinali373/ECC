@@ -11,6 +11,10 @@ const {
   createManagedScaffoldOperation,
   isForeignPlatformPath,
   normalizeRelativePath,
+<<<<<<< HEAD
+=======
+  withAntigravityRuleTrigger,
+>>>>>>> upstream/main
 } = require('./helpers');
 const { buildAntigravityHooksConfig } = require('../antigravity-hooks');
 const { buildAntigravityMcpConfig, planAntigravityMemoryRuntime } = require('../antigravity-mcp');
@@ -66,7 +70,11 @@ module.exports = createInstallTargetAdapter({
               repoRoot,
               sourceRelativePath: normalizedSourcePath,
               destinationDir: path.join(targetRoot, 'rules'),
+<<<<<<< HEAD
             });
+=======
+            }).map(withAntigravityRuleTrigger);
+>>>>>>> upstream/main
           }
 
           if (

@@ -16,7 +16,16 @@ const {
   listFilesRecursive,
   readJsonObject,
 } = require('./install/plan');
+<<<<<<< HEAD
 const { SUPPORTED_INSTALL_TARGETS, listLegacyCompatibilityLanguages, resolveLegacyCompatibilitySelection } = require('./install-manifests');
+=======
+const {
+  SUPPORTED_INSTALL_TARGETS,
+  isExplicitSkillOnlyTarget,
+  listLegacyCompatibilityLanguages,
+  resolveLegacyCompatibilitySelection,
+} = require('./install-manifests');
+>>>>>>> upstream/main
 const { getInstallTargetAdapter } = require('./install-targets/registry');
 const { resolveInvocationEnvironment } = require('./invocation-environment');
 
@@ -47,10 +56,17 @@ function validateLegacyTarget(target) {
   // positional syntax (which is legacy-only). Guide the user to the right mode
   // instead of implying the target is unknown (#2282).
   if (SUPPORTED_INSTALL_TARGETS.includes(target)) {
+<<<<<<< HEAD
     if (target === 'mistral-vibe') {
       throw new Error(
         "Target 'mistral-vibe' supports explicit Agent Skill installs only. " +
           "Use `install.sh --target mistral-vibe --skills <id,...>`."
+=======
+    if (isExplicitSkillOnlyTarget(target)) {
+      throw new Error(
+        `Target '${target}' supports explicit Agent Skill installs only. ` +
+          `Use \`install.sh --target ${target} --skills <id,...>\`.`
+>>>>>>> upstream/main
       );
     }
     throw new Error(

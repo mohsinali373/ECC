@@ -27,10 +27,13 @@ const PRE_BASH_HOOKS = [
     run: rawInput => runBlockNoVerify(rawInput),
   },
   {
+<<<<<<< HEAD
     id: 'pre:bash:auto-tmux-dev',
     run: rawInput => runAutoTmuxDev(rawInput),
   },
   {
+=======
+>>>>>>> upstream/main
     id: 'pre:bash:tmux-reminder',
     profiles: 'strict',
     run: rawInput => runTmuxReminder(rawInput),
@@ -50,6 +53,15 @@ const PRE_BASH_HOOKS = [
     profiles: 'standard,strict',
     run: rawInput => runGateGuard(rawInput),
   },
+<<<<<<< HEAD
+=======
+  // Safety checks must inspect the original command before a shell wrapper
+  // changes the text that their classifiers see.
+  {
+    id: 'pre:bash:auto-tmux-dev',
+    run: rawInput => runAutoTmuxDev(rawInput),
+  },
+>>>>>>> upstream/main
 ];
 
 const POST_BASH_HOOKS = [
@@ -184,14 +196,54 @@ function runHooks(rawInput, hooks) {
       : rawModified
         ? currentRaw
         : '',
+<<<<<<< HEAD
+=======
+    raw: currentRaw,
+>>>>>>> upstream/main
     stderr,
     additionalContext,
     exitCode: 0,
   };
 }
 
+<<<<<<< HEAD
 function runPreBash(rawInput) {
   return runHooks(rawInput, PRE_BASH_HOOKS);
+=======
+function parseToolInput(raw) {
+  try {
+    const event = JSON.parse(raw);
+    return event && typeof event.tool_input === 'object' ? event.tool_input : null;
+  } catch {
+    return null;
+  }
+}
+
+// Claude Code reads a PreToolUse command rewrite only from
+// hookSpecificOutput.updatedInput; echoing the modified input event is
+// rejected by the hook-output schema. Compare tool_input rather than raw text,
+// because re-serializing the event (e.g. dropping a trailing newline) is not a
+// rewrite.
+function toPreToolUseOutput(rawInput, result) {
+  if (result.exitCode !== 0) return { ...result, output: '' };
+  if (!result.output || isPermissionDeny(result.output)) return result;
+  const original = parseToolInput(rawInput);
+  const rewritten = parseToolInput(result.raw);
+  if (!rewritten) return result;
+  if (JSON.stringify(original) === JSON.stringify(rewritten)) {
+    return result.additionalContext ? result : { ...result, output: '' };
+  }
+  const hookSpecificOutput = {
+    hookEventName: 'PreToolUse',
+    updatedInput: rewritten,
+    ...(result.additionalContext ? { additionalContext: result.additionalContext } : {}),
+  };
+  return { ...result, output: JSON.stringify({ hookSpecificOutput }) };
+}
+
+function runPreBash(rawInput) {
+  return toPreToolUseOutput(rawInput, runHooks(rawInput, PRE_BASH_HOOKS));
+>>>>>>> upstream/main
 }
 
 function runPostBash(rawInput) {

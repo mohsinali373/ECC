@@ -44,7 +44,11 @@ if (!apiKey) {
 - [ ] No hardcoded API keys, tokens, or passwords
 - [ ] All secrets in environment variables
 - [ ] `.env.local` in .gitignore
+<<<<<<< HEAD
 - [ ] No secrets in git history
+=======
+- [ ] No secrets in git history (if one was committed, rotate it: rewriting history alone does not revoke it)
+>>>>>>> upstream/main
 - [ ] Production secrets in hosting platform (Vercel, Railway)
 
 ### 2. Input Validation
@@ -75,6 +79,7 @@ export async function createUser(input: unknown) {
 ```
 
 #### File Upload Validation
+<<<<<<< HEAD
 ```typescript
 function validateFileUpload(file: File) {
   // Size check (5MB max)
@@ -103,6 +108,61 @@ function validateFileUpload(file: File) {
 #### Verification Steps
 - [ ] All user inputs validated with schemas
 - [ ] File uploads restricted (size, type, extension)
+=======
+
+The browser-reported MIME type (`file.type`) and file name are chosen by the
+client and trivially spoofed. Use them only as a UX pre-check; the authoritative
+check runs on the server against the file content.
+
+```typescript
+// Server side, after receiving the upload
+import { fileTypeFromBuffer } from 'file-type'
+import sharp from 'sharp'
+
+const MAX_SIZE = 5 * 1024 * 1024 // 5MB
+const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/gif'])
+
+async function validateFileUpload(buf: Buffer): Promise<{ ext: string; data: Buffer }> {
+  if (buf.length > MAX_SIZE) {
+    throw new Error('File too large (max 5MB)')
+  }
+
+  // Detect the real type from the content (magic bytes), not from the client
+  const detected = await fileTypeFromBuffer(buf)
+  if (!detected || !ALLOWED_MIME.has(detected.mime)) {
+    throw new Error('Invalid file type')
+  }
+
+  // Magic bytes are only a first filter: a non-image with a valid signature
+  // passes. Decode the whole image (sharp throws on invalid data; metadata()
+  // reads only the header) and re-encode it, which also drops metadata and
+  // trailing bytes. Store the re-encoded buffer, never the original upload.
+  // limitInputPixels rejects images whose header declares huge dimensions
+  // (pixel flood: a small file that decodes to gigabytes of memory).
+  // animated: true keeps every GIF frame (by default only the first is read);
+  // the pixel limit then applies to all frames together.
+  // autoOrient() applies the EXIF orientation before re-encoding drops the tag.
+  const format = detected.mime.slice('image/'.length) as 'jpeg' | 'png' | 'gif'
+  const data = await sharp(buf, { limitInputPixels: 4096 * 4096, animated: true })
+    .autoOrient()
+    .toFormat(format)
+    .toBuffer()
+
+  // Store under a server-generated name with this extension;
+  // never reuse the client-supplied file name or extension
+  return { ext: detected.ext, data }
+}
+```
+
+Also enforce the size limit at the proxy/framework body limit, so oversized
+uploads are rejected before they are buffered. Store uploads outside the web
+root (or serve them from a separate domain), and serve them with the
+`Content-Type` of the detected type and `X-Content-Type-Options: nosniff`.
+
+#### Verification Steps
+- [ ] All user inputs validated with schemas
+- [ ] File uploads restricted server-side (size, type detected from content, images decoded and re-encoded)
+>>>>>>> upstream/main
 - [ ] No direct use of user input in queries
 - [ ] Whitelist validation (not blacklist)
 - [ ] Error messages don't leak sensitive info
@@ -153,7 +213,11 @@ localStorage.setItem('token', token)
 
 // PASS: CORRECT: httpOnly cookies
 res.setHeader('Set-Cookie',
+<<<<<<< HEAD
   `token=${token}; HttpOnly; Secure; SameSite=Strict; Max-Age=3600`)
+=======
+  `token=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600`)
+>>>>>>> upstream/main
 ```
 
 #### Authorization Checks
@@ -164,9 +228,15 @@ export async function deleteUser(userId: string, requesterId: string) {
     where: { id: requesterId }
   })
 
+<<<<<<< HEAD
   if (requester.role !== 'admin') {
     return NextResponse.json(
       { error: 'Unauthorized' },
+=======
+  if (!requester || requester.role !== 'admin') {
+    return NextResponse.json(
+      { error: 'Forbidden' },
+>>>>>>> upstream/main
       { status: 403 }
     )
   }
@@ -251,12 +321,24 @@ const securityHeaders = [
 
 #### CSRF Tokens
 ```typescript
+<<<<<<< HEAD
 import { csrf } from '@/lib/csrf'
 
 export async function POST(request: Request) {
   const token = request.headers.get('X-CSRF-Token')
 
   if (!csrf.verify(token)) {
+=======
+import { csrf } from '@/lib/csrf'           // your app's module (illustrative), not an npm package
+import { getSession } from '@/lib/session'  // your app's server-side session lookup
+
+export async function POST(request: Request) {
+  const session = await getSession(request)
+  const token = request.headers.get('X-CSRF-Token')
+
+  // Check the token against the one bound to this session, not only its format
+  if (!session || !csrf.verify(token, session.id)) {
+>>>>>>> upstream/main
     return NextResponse.json(
       { error: 'Invalid CSRF token' },
       { status: 403 }
@@ -270,6 +352,7 @@ export async function POST(request: Request) {
 #### SameSite Cookies
 ```typescript
 res.setHeader('Set-Cookie',
+<<<<<<< HEAD
   `session=${sessionId}; HttpOnly; Secure; SameSite=Strict`)
 ```
 
@@ -277,6 +360,33 @@ res.setHeader('Set-Cookie',
 - [ ] CSRF tokens on state-changing operations
 - [ ] SameSite=Strict on all cookies
 - [ ] Double-submit cookie pattern implemented
+=======
+  `session=${sessionId}; HttpOnly; Secure; SameSite=Lax; Path=/`)
+```
+
+`SameSite=Lax` is the sound default for session cookies. `Strict` also drops the
+cookie on top-level navigation from other sites (users arrive logged out from
+links in e-mail or other sites, and some SSO return flows break), so use it only
+where that is acceptable. `SameSite=None` requires `Secure`. Whatever the
+SameSite value, cookie-authenticated state-changing requests need one of the
+CSRF defenses below (a sibling subdomain is same-site, so `Lax` does not stop
+its requests). SameSite is defense in depth, not a replacement for a CSRF
+defense (synchronizer token, signed double-submit cookie bound to the session,
+or Fetch Metadata `Sec-Fetch-Site` checks with a fallback
+to `Origin`/`Referer` verification for clients that do not send it). A Fetch
+Metadata check that rejects only `cross-site` lets sibling subdomains through,
+because their requests arrive as `same-site`: accept state-changing requests
+only with `same-origin` (and `none` for user-initiated navigations), and
+`same-site` only if every sibling subdomain is trusted. An endpoint that must
+accept cross-site requests (an embedded or federated flow with `SameSite=None`)
+cannot use this Fetch Metadata policy, which would reject its legitimate
+requests: protect it with a session-bound token.
+
+#### Verification Steps
+- [ ] CSRF protection on state-changing operations (synchronizer token, signed double-submit cookie bound to the session, or Fetch Metadata checks accepting only `Sec-Fetch-Site: same-origin`/`none`, `same-site` only if sibling subdomains are trusted, with an `Origin`/`Referer` fallback that rejects requests sending none of these headers)
+- [ ] Session cookies `SameSite=Lax` (or `Strict` where cross-site entry is not needed)
+- [ ] No state changes on `GET` requests
+>>>>>>> upstream/main
 
 ### 7. Rate Limiting
 
@@ -354,6 +464,7 @@ catch (error) {
 ### 9. Blockchain Security (Solana)
 
 #### Wallet Verification
+<<<<<<< HEAD
 ```typescript
 import { verify } from '@solana/web3.js'
 
@@ -370,12 +481,38 @@ async function verifyWalletOwnership(
     )
     return isValid
   } catch (error) {
+=======
+
+`@solana/web3.js` does not export a signature `verify` function, and Solana
+public keys are base58 strings, not base64. Verify the Ed25519 signature with a
+dedicated library such as `tweetnacl`:
+
+```typescript
+import { PublicKey } from '@solana/web3.js'
+import nacl from 'tweetnacl'
+
+function verifyWalletOwnership(
+  publicKey: string,   // base58 wallet address
+  signature: string,   // base64-encoded signature sent by the client
+  message: string      // server-issued message with a nonce that is unexpired
+                       // and single-use (compare and delete the stored nonce
+                       // before accepting the signature)
+): boolean {
+  try {
+    return nacl.sign.detached.verify(
+      new TextEncoder().encode(message),
+      Buffer.from(signature, 'base64'),
+      new PublicKey(publicKey).toBytes()
+    )
+  } catch {
+>>>>>>> upstream/main
     return false
   }
 }
 ```
 
 #### Transaction Verification
+<<<<<<< HEAD
 ```typescript
 async function verifyTransaction(transaction: Transaction) {
   // Verify recipient
@@ -402,6 +539,78 @@ async function verifyTransaction(transaction: Transaction) {
 - [ ] Wallet signatures verified
 - [ ] Transaction details validated
 - [ ] Balance checks before transactions
+=======
+
+Verify an incoming payment against the finalized transaction on chain, never
+against a recipient or amount reported by the client:
+
+```typescript
+import { Connection, PublicKey, SystemProgram } from '@solana/web3.js'
+
+async function verifyIncomingPayment(
+  connection: Connection,
+  signature: string,           // transaction signature sent by the client
+  expectedRecipient: PublicKey,
+  expectedLamports: bigint,
+  reference: PublicKey         // generated by the server for this order
+): Promise<boolean> {
+  // Reject replays: each signature may pay for one order only
+  if (await isSignatureUsed(signature)) return false
+
+  // Unparsed form: a parsed transfer does not list the instruction's extra
+  // accounts, where the reference is. Version 1 also returns legacy and v0.
+  const tx = await connection.getTransaction(signature, {
+    commitment: 'finalized',
+    maxSupportedTransactionVersion: 1,
+  })
+  if (!tx || !tx.meta || tx.meta.err) return false  // missing, not final, or failed
+
+  const message = tx.transaction.message
+  const keys = message.getAccountKeys({
+    accountKeysFromLookups: tx.meta.loadedAddresses,  // v0 lookup tables
+  })
+
+  // Top-level System Program transfer to the expected recipient that carries
+  // the order's reference key among its own accounts (from, to, reference...),
+  // so the amount and the reference come from the same instruction.
+  // (Alternatively, check the payer, accounts[0], against a wallet already
+  // verified for this user.) After this, store the signature under a unique
+  // constraint in the same database transaction that marks the order paid, so
+  // a concurrent replay fails.
+  return message.compiledInstructions.some((ix) => {
+    const data = Buffer.from(ix.data)
+    const accounts = ix.accountKeyIndexes.map((i) => keys.get(i))
+    return (
+      keys.get(ix.programIdIndex)?.equals(SystemProgram.programId) === true &&
+      data.length === 12 &&
+      data.readUInt32LE(0) === 2 &&  // SystemInstruction::Transfer
+      data.readBigUInt64LE(4) === expectedLamports &&
+      accounts[1]?.equals(expectedRecipient) === true &&
+      accounts.slice(2).some((k) => k?.equals(reference) === true)
+    )
+  })
+}
+```
+
+`isSignatureUsed` is your own lookup. Generate `reference` when the order is
+created (32 random bytes, e.g.
+`new PublicKey(crypto.getRandomValues(new Uint8Array(32)))`), store it with the
+order, and have the payer's wallet add it as a read-only, non-signer account of the
+transfer instruction, as the `reference` field of Solana Pay does. Otherwise a
+client can submit someone else's transfer of the same amount for its own order.
+This uses the `Connection` API of `@solana/web3.js` 1.x (also present in v3);
+decoding v1 transactions (SIMD-0385, active on mainnet) needs 1.99 or later.
+With `@solana/kit` the same RPC call is
+`rpc.getTransaction(signature, { encoding: 'json', maxSupportedTransactionVersion: 1, ... }).send()`.
+For SPL token payments check the token program's `transfer`/`transferChecked`
+instruction instead (mint, destination token account, amount).
+
+#### Verification Steps
+- [ ] Wallet signatures verified
+- [ ] Incoming payments verified on the finalized on-chain transaction (recipient, amount, signature not already used)
+- [ ] Payment bound to the order (reference key or verified payer)
+- [ ] Outgoing transfers validated server-side (recipient, amount limit, balance)
+>>>>>>> upstream/main
 - [ ] No blind transaction signing
 
 ### 10. Dependency Security
@@ -459,12 +668,20 @@ test('requires admin role', async () => {
 test('rejects invalid input', async () => {
   const response = await fetch('/api/users', {
     method: 'POST',
+<<<<<<< HEAD
+=======
+    headers: { 'Content-Type': 'application/json' },
+>>>>>>> upstream/main
     body: JSON.stringify({ email: 'not-an-email' })
   })
   expect(response.status).toBe(400)
 })
 
+<<<<<<< HEAD
 // Test rate limiting
+=======
+// Test rate limiting (against a test instance, never production)
+>>>>>>> upstream/main
 test('enforces rate limits', async () => {
   const requests = Array(101).fill(null).map(() =>
     fetch('/api/endpoint')
@@ -496,7 +713,11 @@ Before ANY production deployment:
 - [ ] **Dependencies**: Up to date, no vulnerabilities
 - [ ] **Row Level Security**: Enabled in Supabase
 - [ ] **CORS**: Properly configured
+<<<<<<< HEAD
 - [ ] **File Uploads**: Validated (size, type)
+=======
+- [ ] **File Uploads**: Validated server-side (size, type detected from content)
+>>>>>>> upstream/main
 - [ ] **Wallet Signatures**: Verified (if blockchain)
 
 ## Resources

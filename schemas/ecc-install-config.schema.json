@@ -34,9 +34,17 @@
         "hermes",
         "openclaw",
         "kimi",
+<<<<<<< HEAD
         "grok",
         "adal",
         "mistral-vibe"
+=======
+        "kimi-home",
+        "grok",
+        "adal",
+        "mistral-vibe",
+        "continue"
+>>>>>>> upstream/main
       ]
     },
     "profile": {

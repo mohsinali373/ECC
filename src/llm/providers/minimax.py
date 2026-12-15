@@ -33,6 +33,10 @@ MINIMAX_BASE_URL = "https://api.minimax.io/v1"
 MINIMAX_ANTHROPIC_BASE_URL = "https://api.minimax.io/anthropic"
 MINIMAX_M3_1_FLASH_MODEL = "MiniMax-M3.1-Flash"
 MINIMAX_M3_MODEL = "MiniMax-M3"
+<<<<<<< HEAD
+=======
+MINIMAX_M4_MODEL = "MiniMax-M4"
+>>>>>>> upstream/main
 DEFAULT_MINIMAX_MODEL = MINIMAX_M3_1_FLASH_MODEL
 DEFAULT_MINIMAX_ANTHROPIC_MAX_TOKENS = 16_000
 
@@ -215,6 +219,17 @@ class MiniMaxProvider(LLMProvider):
                 supports_vision=True,
                 context_window=1_000_000,
             ),
+<<<<<<< HEAD
+=======
+            ModelInfo(
+                name=MINIMAX_M4_MODEL,
+                provider=self.provider_type,
+                supports_tools=True,
+                supports_vision=True,
+                context_window=1_000_000,
+                max_tokens=262_144,
+            ),
+>>>>>>> upstream/main
         ]
 
     def generate(self, llm_input: LLMInput) -> LLMOutput:
@@ -326,6 +341,18 @@ class MiniMaxProvider(LLMProvider):
             if key in llm_input.metadata:
                 params[key] = llm_input.metadata[key]
 
+<<<<<<< HEAD
+=======
+        effort = llm_input.metadata.get("reasoning_effort")
+        output_config = params.get("output_config", {})
+        if (
+            params["model"] in (MINIMAX_M4_MODEL, MINIMAX_M3_1_FLASH_MODEL)
+            and effort is not None
+            and isinstance(output_config, dict)
+        ):
+            params["output_config"] = {"effort": effort, **output_config}
+
+>>>>>>> upstream/main
         response = self.client.messages.create(**params)
         if not response.content:
             raise ValueError(EMPTY_FILTERED_RESPONSE_ERROR)

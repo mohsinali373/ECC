@@ -2,6 +2,10 @@
 
 const {
   SUPPORTED_INSTALL_TARGETS,
+<<<<<<< HEAD
+=======
+  isExplicitSkillOnlyTarget,
+>>>>>>> upstream/main
   listInstallComponents,
   listInstallProfiles,
   loadInstallManifests,
@@ -242,16 +246,26 @@ function commandFor(kind, id, target) {
   if (kind === 'profile') {
     return `npx ecc-universal install --profile ${id} --target ${target}`;
   }
+<<<<<<< HEAD
   if (target === 'mistral-vibe' && id.startsWith('skill:')) {
     return `npx ecc-universal install --target mistral-vibe --skills ${id.slice('skill:'.length)}`;
+=======
+  if (isExplicitSkillOnlyTarget(target) && id.startsWith('skill:')) {
+    return `npx ecc-universal install --target ${target} --skills ${id.slice('skill:'.length)}`;
+>>>>>>> upstream/main
   }
 
   return `npx ecc-universal install --profile minimal --target ${target} --with ${id}`;
 }
 
 function planCommandFor(componentId, target) {
+<<<<<<< HEAD
   if (target === 'mistral-vibe' && componentId.startsWith('skill:')) {
     return `npx ecc-universal plan --target mistral-vibe --skills ${componentId.slice('skill:'.length)}`;
+=======
+  if (isExplicitSkillOnlyTarget(target) && componentId.startsWith('skill:')) {
+    return `npx ecc-universal plan --target ${target} --skills ${componentId.slice('skill:'.length)}`;
+>>>>>>> upstream/main
   }
   return `npx ecc-universal plan --profile minimal --target ${target} --with ${componentId}`;
 }
@@ -364,7 +378,11 @@ function rankComponents({ queryTokens, target, limit }) {
 }
 
 function rankProfiles({ queryTokens, target, limit }) {
+<<<<<<< HEAD
   if (target === 'mistral-vibe') return [];
+=======
+  if (isExplicitSkillOnlyTarget(target)) return [];
+>>>>>>> upstream/main
   const manifests = loadInstallManifests();
   return listInstallProfiles()
     .map(profile => {

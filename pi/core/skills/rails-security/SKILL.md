@@ -292,6 +292,7 @@ does not apply; token or session-cookie APIs still need it.
 
 ## File Uploads
 
+<<<<<<< HEAD
 The `content_type` a client sends is attacker-controlled, and `blob.content_type` is not a
 substitute for it. Active Storage derives that column through `Marcel::MimeType.for`, which
 treats the client's declared type as one candidate alongside magic-byte detection and keeps
@@ -382,6 +383,11 @@ Never interpolate a user-supplied path into `send_file`:
 # Bad: path traversal
 send_file Rails.root.join("storage", params[:name])
 ```
+=======
+The `content_type` a client sends is attacker-controlled, and `blob.content_type` is not a substitute: Active Storage keeps a declared type when magic-byte detection matches nothing. Verify the stored bytes, enforce an extension allowlist and a size cap, attach to a private service, and serve user-scoped files through an authorizing controller. Never interpolate a user-supplied path into `send_file`.
+
+The verification module, direct-upload flow, and routing example are in [references/file-uploads.md](references/file-uploads.md).
+>>>>>>> upstream/main
 
 ## API Security
 

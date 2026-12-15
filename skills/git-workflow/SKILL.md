@@ -292,13 +292,26 @@ Closes #123
 ### Identify Conflicts
 
 ```bash
+<<<<<<< HEAD
 # Check for conflicts before merge
+=======
+# Check for conflicts before merge (needs a clean working tree)
+>>>>>>> upstream/main
 git checkout main
 git merge feature/user-auth --no-commit --no-ff
 
 # If conflicts, Git will show:
 # CONFLICT (content): Merge conflict in src/auth/login.ts
 # Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+=======
+
+# If this was only a check, back out (the merge above stays in progress otherwise):
+git merge --abort
+
+# Git 2.38+: test the merge without touching the working tree or index
+git merge-tree --write-tree main feature/user-auth  # exit status 1 = conflicts
+>>>>>>> upstream/main
 ```
 
 ### Resolve Conflicts
@@ -320,6 +333,7 @@ git status
 # Option 2: Use merge tool
 git mergetool
 
+<<<<<<< HEAD
 # Option 3: Accept one side
 git checkout --ours src/auth/login.ts    # Keep main version
 git checkout --theirs src/auth/login.ts  # Keep feature version
@@ -327,6 +341,18 @@ git checkout --theirs src/auth/login.ts  # Keep feature version
 # After resolving, stage and commit
 git add src/auth/login.ts
 git commit
+=======
+# Option 3: Accept one side (discards the other side's changes to that file)
+git checkout --ours src/auth/login.ts    # Keep main version
+git checkout --theirs src/auth/login.ts  # Keep feature version
+# During a rebase the sides are swapped: --ours is the branch being rebased
+# onto (main), --theirs is your commit being replayed.
+
+# After resolving, stage and continue
+git add src/auth/login.ts
+git commit                # during a merge
+# git rebase --continue   # during a rebase
+>>>>>>> upstream/main
 ```
 
 ### Conflict Prevention Strategies
@@ -372,15 +398,33 @@ poc/graphql-migration
 ### Branch Cleanup
 
 ```bash
+<<<<<<< HEAD
 # Delete local branches that are merged
 git branch --merged main | grep -v "^\*\|main" | xargs -n 1 git branch -d
+=======
+# List local branches already merged into main, and review the list
+# (--no-column: with column.ui=always the names would come out in columns;
+# lstrip=2: refname:short gives heads/x when a tag x also exists)
+git branch --no-column --merged main --format='%(refname:lstrip=2)' | grep -vxE 'main|master|develop'
+# Then delete the branches you checked, by name
+git branch -d <branch> [<branch>...]
+# (A `grep -v main` filter also skips any branch whose name merely
+# contains "main", such as feature/domain-model.)
+>>>>>>> upstream/main
 
 # Delete remote-tracking references for deleted remote branches
 git fetch -p
 
 # Delete local branch
 git branch -d feature/user-auth  # Safe delete (only if merged)
+<<<<<<< HEAD
 git branch -D feature/user-auth  # Force delete
+=======
+# Force delete. It also deletes the branch's reflog, so unmerged commits may
+# not be recoverable: note the tip first (git rev-parse feature/user-auth)
+# or keep a backup (git branch backup/user-auth feature/user-auth)
+git branch -D feature/user-auth
+>>>>>>> upstream/main
 
 # Delete remote branch
 git push origin --delete feature/user-auth
@@ -455,8 +499,18 @@ git push origin --delete v1.2.0
 # Generate changelog from commits
 git log v1.1.0..v1.2.0 --oneline --no-merges
 
+<<<<<<< HEAD
 # Or use conventional-changelog
 npx conventional-changelog -i CHANGELOG.md -s
+=======
+# Or use conventional-changelog (v8+, installed as a dev dependency; the old
+# conventional-changelog-cli package is deprecated). --no-install (deprecated
+# alias of --no) stops npx from downloading and running a package that is not
+# installed. Run it after bumping the version in package.json and before
+# creating the release tag: it writes the section for that version and updates
+# the input file in place.
+npx --no-install conventional-changelog -i CHANGELOG.md
+>>>>>>> upstream/main
 ```
 
 ## Git Configuration
@@ -477,8 +531,16 @@ git config --global pull.rebase true
 # Push behavior (push current branch only)
 git config --global push.default current
 
+<<<<<<< HEAD
 # Auto-correct typos
 git config --global help.autocorrect 1
+=======
+# Typo correction: suggest the command and ask before running it
+# (`1`/`true` runs the guessed command immediately; older Git versions wait
+# 0.1 s with `1` and reject `true`).
+# `prompt` needs Git 2.34+; older versions reject it, so use `0` (only suggest) there.
+git config --global help.autocorrect prompt
+>>>>>>> upstream/main
 
 # Better diff algorithm
 git config --global diff.algorithm histogram
@@ -601,7 +663,12 @@ git push origin main
 # Undo last commit (keep changes)
 git reset --soft HEAD~1
 
+<<<<<<< HEAD
 # Undo last commit (discard changes)
+=======
+# Undo last commit (discard changes) - DESTRUCTIVE: also discards all
+# uncommitted changes in the working tree; check `git status` first
+>>>>>>> upstream/main
 git reset --hard HEAD~1
 
 # Undo last commit pushed to remote
@@ -621,6 +688,7 @@ git commit --amend --no-edit
 
 ## Git Hooks
 
+<<<<<<< HEAD
 ### Pre-Commit Hook
 
 ```bash
@@ -655,6 +723,19 @@ if git diff origin/main | grep -E 'console\.log'; then
     exit 1
 fi
 ```
+=======
+Complete hook scripts to copy are in [references/git-hooks.md](references/git-hooks.md).
+Read it when you set up or review a hook:
+
+- **Pre-commit** - runs lint and tests, then blocks the commit if an added line
+  looks like a hardcoded secret (reports file names only, never the value)
+- **Pre-push** - runs the full test suite, then blocks the push if the branch adds
+  `console.log` statements
+
+Both stop when a check cannot run, instead of treating that as a pass. Hooks can
+be skipped with `--no-verify`, so run the same checks in CI. For secrets, prefer a
+dedicated scanner (gitleaks, trufflehog).
+>>>>>>> upstream/main
 
 ## Anti-Patterns
 

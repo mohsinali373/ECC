@@ -8,6 +8,10 @@ const { execFileSync } = require('child_process');
 const { createManifestInstallPlan } = require('../../scripts/lib/install/plan');
 const { applyInstallPlan, previewInstallPlan } = require('../../scripts/lib/install/apply');
 const { listInstallTargetAdapters } = require('../../scripts/lib/install-targets/registry');
+<<<<<<< HEAD
+=======
+const { isExplicitSkillOnlyTarget } = require('../../scripts/lib/install-manifests');
+>>>>>>> upstream/main
 const { uninstallInstalledStates } = require('../../scripts/lib/install-lifecycle');
 
 let passed = 0;
@@ -37,7 +41,11 @@ function readState(plan) {
 for (const adapter of listInstallTargetAdapters()) {
   test(`${adapter.target}: preserve user files through preview, install, reinstall and uninstall`, context => {
     const nativeTarget = ['codex', 'gemini', 'opencode'].includes(adapter.target);
+<<<<<<< HEAD
     const moduleId = adapter.target === 'mistral-vibe'
+=======
+    const moduleId = isExplicitSkillOnlyTarget(adapter.target)
+>>>>>>> upstream/main
       ? 'skill-tdd-workflow'
       : adapter.target === 'copilot'
         ? 'agents-core'

@@ -69,6 +69,10 @@ function buildExpectedPublishPaths(repoRoot) {
     "scripts/feedback.js",
     "scripts/agent-convert.js",
     "scripts/catalog.js",
+<<<<<<< HEAD
+=======
+    "scripts/copilot-quality.cjs",
+>>>>>>> upstream/main
     "scripts/ci/scan-supply-chain-iocs.js",
     "scripts/ci/supply-chain-advisory-sources.js",
     "scripts/ci/validate-skill-host-compat.js",
@@ -147,6 +151,10 @@ function buildExpectedPublishPaths(repoRoot) {
     "docs/COMMAND-AGENT-MAP.md",
     "docs/ROADMAP.md",
     "docs/MISTRAL-VIBE-GUIDE.md",
+<<<<<<< HEAD
+=======
+    "docs/CONTINUE-CLI-GUIDE.md",
+>>>>>>> upstream/main
     "docs/design/ecc-memory-vault.md",
     "docs/design/context-profiles.md",
     "docs/design/context-carriers.md",
@@ -324,6 +332,10 @@ function main() {
         "docs/COMMAND-AGENT-MAP.md",
         "docs/ROADMAP.md",
         "docs/MISTRAL-VIBE-GUIDE.md",
+<<<<<<< HEAD
+=======
+        "docs/CONTINUE-CLI-GUIDE.md",
+>>>>>>> upstream/main
         "docs/design/ecc-memory-vault.md",
         "schemas/install-state.schema.json",
         "schemas/memory.schema.json",

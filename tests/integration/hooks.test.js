@@ -372,12 +372,21 @@ async function runTests() {
     });
 
     assert.strictEqual(result.code, 0, 'Hook should exit 0 (transforms, does not block)');
+<<<<<<< HEAD
     // On Unix with tmux, stdout contains transformed JSON with tmux command
     // On Windows or without tmux, stdout contains original JSON passthrough
     const output = result.stdout.trim();
     if (output) {
       const parsed = JSON.parse(output);
       assert.ok(parsed.tool_input, 'Should output valid JSON with tool_input');
+=======
+    // With tmux (or on Windows) the rewrite arrives as hookSpecificOutput.updatedInput;
+    // without tmux there is nothing to rewrite and stdout stays empty
+    const output = result.stdout.trim();
+    if (output) {
+      const parsed = JSON.parse(output);
+      assert.ok(parsed.hookSpecificOutput.updatedInput, 'Should output hookSpecificOutput.updatedInput');
+>>>>>>> upstream/main
     }
   })) passed++; else failed++;
 
@@ -562,8 +571,13 @@ async function runTests() {
     const output = result.stdout.trim();
     if (output) {
       const parsed = JSON.parse(output);
+<<<<<<< HEAD
       assert.ok(parsed.tool_input, 'Should output valid JSON with tool_input');
       assert.ok(parsed.tool_input.command, 'Should have a command in output');
+=======
+      assert.ok(parsed.hookSpecificOutput.updatedInput, 'Should output hookSpecificOutput.updatedInput');
+      assert.ok(parsed.hookSpecificOutput.updatedInput.command, 'Should have a command in output');
+>>>>>>> upstream/main
     }
   })) passed++; else failed++;
 

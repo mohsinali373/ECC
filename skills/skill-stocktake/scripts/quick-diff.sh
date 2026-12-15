@@ -64,8 +64,13 @@ tmpdir=$(mktemp -d)
 _cleanup() { rm -rf "$tmpdir"; }
 trap _cleanup EXIT
 
+<<<<<<< HEAD
 # Shared counter across process_dir calls — intentionally NOT local
 i=0
+=======
+inventory="$tmpdir/inventory"
+: > "$inventory"
+>>>>>>> upstream/main
 
 process_dir() {
   local dir="$1"
@@ -84,6 +89,7 @@ process_dir() {
   sort_nul_file "$find_out"
 
   while IFS= read -r -d '' file; do
+<<<<<<< HEAD
     local mtime dp is_new record_file
     mtime=$(date -u -r "$file" +%Y-%m-%dT%H:%M:%SZ)
     dp="${file/#$HOME/~}"
@@ -112,13 +118,50 @@ process_dir() {
       > "$record_file"
     i=$((i+1))
   done < "$find_out"
+=======
+    local mtime dp
+    mtime=$(date -u -r "$file" +%Y-%m-%dT%H:%M:%SZ)
+    dp="${file/#$HOME/~}"
+    printf '%s\0%s\0' "$dp" "$mtime"
+  done < "$find_out" >> "$inventory"
+>>>>>>> upstream/main
 }
 
 [[ -d "$GLOBAL_DIR" ]] && process_dir "$GLOBAL_DIR"
 [[ -n "$CWD_SKILLS_DIR" && -d "$CWD_SKILLS_DIR" ]] && process_dir "$CWD_SKILLS_DIR"
 
+<<<<<<< HEAD
 if [[ $i -eq 0 ]]; then
   echo "[]"
 else
   jq -s '.' "$tmpdir"/*.json
 fi
+=======
+if [[ ! -s "$inventory" ]]; then
+  echo "[]"
+  exit 0
+fi
+
+# Build one index for both scopes. Keep the first matching cache entry as
+# quick-diff did before, including legacy entries with no saved mtime.
+jq --rawfile inventory "$inventory" '
+  .evaluated_at as $evaluated_at |
+  (reduce (.skills[] | objects) as $skill ({};
+    if ($skill.path | type) == "string" and (has($skill.path) | not) then
+      .[$skill.path] = $skill.mtime
+    else . end
+  )) as $cached |
+  ($inventory | split("\u0000")) as $fields |
+  [
+    range(0; $fields | length; 2) as $index |
+    $fields[$index] as $path |
+    $fields[$index + 1] as $mtime |
+    select($mtime != null) |
+    ($cached | has($path) | not) as $is_new |
+    $cached[$path] as $saved_mtime |
+    select($is_new or
+      (if $saved_mtime != null then $mtime != $saved_mtime else $mtime > $evaluated_at end)) |
+    {path: $path, mtime: $mtime, is_new: $is_new}
+  ]
+' "$RESULTS_JSON"
+>>>>>>> upstream/main

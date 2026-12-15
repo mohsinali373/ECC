@@ -34,8 +34,17 @@ function test(name, fn) {
   }
 }
 
+<<<<<<< HEAD
 function git(cwd, args, options = {}) {
   return execFileSync('git', args, {
+=======
+// A commit can start Git maintenance in the background, which may still be writing
+// to .git while the fixture is being removed.
+const NO_BACKGROUND_MAINTENANCE = ['-c', 'maintenance.auto=false', '-c', 'gc.auto=0'];
+
+function git(cwd, args, options = {}) {
+  return execFileSync('git', [...NO_BACKGROUND_MAINTENANCE, ...args], {
+>>>>>>> upstream/main
     cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],

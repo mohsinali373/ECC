@@ -27,7 +27,11 @@ Performance optimization patterns for React 18/19 and Next.js, adapted from [Ver
 | 2 — CRITICAL | Bundle Size Optimization | `bundle-` | First-load JS, route-level imports, third-party libs |
 | 3 — HIGH | Server-Side Performance | `server-` | RSC, Server Actions, API routes, SSR |
 | 4 — MEDIUM-HIGH | Client-Side Data Fetching | `client-` | SWR / TanStack Query / raw `fetch` in hooks |
+<<<<<<< HEAD
 | 5 — MEDIUM | Re-render Optimization | `rerender-` | High-frequency state updates, parent-child fan-out |
+=======
+| 5 — MEDIUM | [Re-render Optimization](references/re-render-optimization.md) | `rerender-` | High-frequency state updates, parent-child fan-out |
+>>>>>>> upstream/main
 | 6 — MEDIUM | Rendering Performance | `rendering-` | Long lists, animations, hydration |
 | 7 — LOW-MEDIUM | JavaScript Performance | `js-` | Hot loops, frequent allocations |
 | 8 — LOW | Advanced Patterns | `advanced-` | Effect-event integration, stable refs |
@@ -296,6 +300,7 @@ Improves scrolling smoothness; the listener cannot `preventDefault()`.
 
 ## 5. Re-render Optimization (MEDIUM)
 
+<<<<<<< HEAD
 ### Don't subscribe to state used only in callbacks
 
 ```tsx
@@ -423,6 +428,11 @@ function Outer() {
 ```
 
 Each render makes a new `Inner` type, defeating reconciliation and unmounting children.
+=======
+Keep state subscriptions narrow, keep object identities stable, and push work out of render. The full rule set with code examples is in [references/re-render-optimization.md](references/re-render-optimization.md).
+
+Load it when a component re-renders on high-frequency state updates, when props fan out to many children, or when `memo` is not behaving as expected.
+>>>>>>> upstream/main
 
 ## 6. Rendering Performance (MEDIUM)
 

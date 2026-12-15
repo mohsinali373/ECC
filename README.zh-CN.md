@@ -1,5 +1,6 @@
 # ECC
 
+
 [![Stars](https://img.shields.io/github/stars/mohsinali373/ECC?style=flat)](https://github.com/mohsinali373/ECC/stargazers)
 [![Forks](https://img.shields.io/github/forks/mohsinali373/ECC?style=flat)](https://github.com/mohsinali373/ECC/network/members)
 [![Contributors](https://img.shields.io/github/contributors/mohsinali373/ECC?style=flat)](https://github.com/mohsinali373/ECC/graphs/contributors)
@@ -139,6 +140,7 @@ command -v ecc-memory-mcp
 
 ```bash
 # 添加市场
+
 /plugin marketplace add https://github.com/mohsinali373/ECC
 
 # 安装插件
@@ -157,6 +159,7 @@ command -v ecc-memory-mcp
 
 ```bash
 # 首先克隆仓库
+
 git clone https://github.com/mohsinali373/ECC.git
 cd ECC
 
@@ -534,9 +537,9 @@ npx ecc-agentshield init
 
 **输出格式：** 终端（彩色等级 A-F）、JSON（CI 流水线）、Markdown、HTML。发现严重问题时返回退出码 2，可用于构建门禁。
 
-在 Claude Code 中使用 `/security-scan` 运行，或通过 [GitHub Action](https://github.com/affaan-m/agentshield) 集成到 CI。
+在 Claude Code 中使用 `/security-scan` 运行，或通过 [GitHub Action](https://github.com/mohsinali373/agentshield) 集成到 CI。
 
-[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+[GitHub](https://github.com/mohsinali373/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
 
 ### 持续学习 v2
 
@@ -575,6 +578,7 @@ Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/ho
 检测到重复的钩子文件：./hooks/hooks.json 指向已加载的文件
 ```
 
+
 **历史说明**：该问题曾在本仓库中引发多次「修复-回滚」循环（[#29](https://github.com/mohsinali373/ECC/issues/29)、[#52](https://github.com/mohsinali373/ECC/issues/52)、[#103](https://github.com/mohsinali373/ECC/issues/103)）。因 Claude Code 版本间行为变更导致混淆，现已添加回归测试，防止该问题再次出现。
 
 ---
@@ -587,6 +591,7 @@ Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/ho
 
 ```bash
 # 将此仓库添加为市场
+
 /plugin marketplace add https://github.com/mohsinali373/ECC
 
 # 安装插件
@@ -601,6 +606,7 @@ Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/ho
     "ecc": {
       "source": {
         "source": "github",
+
         "repo": "mohsinali373/ECC"
       }
     }
@@ -617,6 +623,7 @@ Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/ho
 >
 > ```bash
 > # 首先克隆仓库
+
 > git clone https://github.com/mohsinali373/ECC.git
 >
 > # 方案 A：用户级规则（对所有项目生效）
@@ -641,6 +648,7 @@ Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/ho
 
 ```bash
 # 克隆仓库
+
 git clone https://github.com/mohsinali373/ECC.git
 
 # 将智能体文件复制到 Claude 配置目录
@@ -836,11 +844,13 @@ node tests/hooks/hooks.test.js
 
 本项目免费开源。赞助支持项目持续维护与功能迭代。
 
-[成为赞助者](https://github.com/mohsinali373) | [赞助档位](SPONSORS.md) | [赞助计划](SPONSORING.md)
+
+[成为赞助者](https://github.com/sponsors/mohsinali373) | [赞助档位](SPONSORS.md) | [赞助计划](SPONSORING.md)
 
 ---
 
 ## Star 历史
+
 
 [![Star History Chart](https://api.star-history.com/svg?repos=mohsinali373/ECC&type=Date)](https://star-history.com/#mohsinali373/ECC&Date)
 

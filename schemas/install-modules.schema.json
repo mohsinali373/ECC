@@ -64,8 +64,15 @@
                 "hermes",
                 "openclaw",
                 "kimi",
+<<<<<<< HEAD
                 "adal",
                 "mistral-vibe"
+=======
+                "kimi-home",
+                "adal",
+                "mistral-vibe",
+                "continue"
+>>>>>>> upstream/main
               ]
             }
           },

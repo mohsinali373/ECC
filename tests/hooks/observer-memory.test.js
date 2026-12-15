@@ -444,6 +444,7 @@ test('observe.sh creates counter file and increments on each call', () => {
 
 console.log('\n--- Observer Haiku invocation flags ---');
 
+<<<<<<< HEAD
 test('claude invocation includes --allowedTools flag', () => {
   const content = fs.readFileSync(observerLoopPath, 'utf8');
   assert.ok(content.includes('--allowedTools'), 'observer-loop.sh should include --allowedTools flag in claude invocation');
@@ -461,6 +462,33 @@ test('allowedTools includes Write permission', () => {
   const match = content.match(/--allowedTools\s+"([^"]+)"/);
   assert.ok(match, 'Should find --allowedTools with quoted value');
   assert.ok(match[1].includes('Write'), `allowedTools should include Write, got: ${match[1]}`);
+=======
+test('claude invocation limits the built-in tools to Read and Write', () => {
+  const content = fs.readFileSync(observerLoopPath, 'utf8');
+  assert.ok(content.includes('--tools "Read,Write"'), 'observer-loop.sh should pass --tools "Read,Write"');
+});
+
+test('claude invocation allows Write only inside INSTINCTS_DIR', () => {
+  const content = fs.readFileSync(observerLoopPath, 'utf8');
+  assert.ok(
+    content.includes('--allowedTools "$OBSERVER_EDIT_RULE" "$OBSERVER_EDIT_RULE_PHYS"'),
+    'observer-loop.sh should pass only the INSTINCTS_DIR Edit rules to --allowedTools'
+  );
+  assert.ok(content.includes('OBSERVER_EDIT_RULE="Edit(//${dir#/}/**)"'), 'the rule should use the absolute //path form');
+});
+
+test('claude invocation drops MCP, settings files and the default permission mode', () => {
+  const content = fs.readFileSync(observerLoopPath, 'utf8');
+  for (const flag of [
+    '--disallowedTools "mcp__*"',
+    '--strict-mcp-config',
+    '--setting-sources ""',
+    '--permission-mode dontAsk',
+    '--restricted',
+  ]) {
+    assert.ok(content.includes(flag), `observer-loop.sh should pass ${flag}`);
+  }
+>>>>>>> upstream/main
 });
 
 test('claude invocation still includes ECC_SKIP_OBSERVE and ECC_HOOK_PROFILE guards', () => {

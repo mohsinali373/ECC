@@ -19,6 +19,11 @@ GROK_MARKETPLACE_JSON=".grok-plugin/marketplace.json"
 CODEX_MARKETPLACE_JSON=".agents/plugins/marketplace.json"
 CODEX_PLUGIN_JSON=".codex-plugin/plugin.json"
 QODER_PLUGIN_JSON=".qoder-plugin/plugin.json"
+<<<<<<< HEAD
+=======
+ANTIGRAVITY_PLUGIN_JSON=".antigravity-plugin/plugin.json"
+ANTIGRAVITY_ADAPTER_PLUGIN_JSON="plugins/ecc/plugin.json"
+>>>>>>> upstream/main
 CODEX_MARKETPLACE_PLUGIN_JSON="plugins/ecc/.codex-plugin/plugin.json"
 OPENCODE_PACKAGE_JSON=".opencode/package.json"
 OPENCODE_PACKAGE_LOCK_JSON=".opencode/package-lock.json"
@@ -29,6 +34,11 @@ TR_README_FILE="docs/tr/README.md"
 PT_BR_README_FILE="docs/pt-BR/README.md"
 ZH_CN_README_FILE="docs/zh-CN/README.md"
 SELECTIVE_INSTALL_ARCHITECTURE_DOC="docs/SELECTIVE-INSTALL-ARCHITECTURE.md"
+<<<<<<< HEAD
+=======
+PI_CORE_DIR="pi/core"
+PI_CORE_PACKAGE_JSON="$PI_CORE_DIR/package.json"
+>>>>>>> upstream/main
 
 # Function to show usage
 usage() {
@@ -63,7 +73,11 @@ if [[ -n "$(git status --porcelain --untracked-files=all)" ]]; then
 fi
 
 # Verify versioned manifests exist
+<<<<<<< HEAD
 for FILE in "$ROOT_PACKAGE_JSON" "$PACKAGE_LOCK_JSON" "$ROOT_AGENTS_MD" "$TR_AGENTS_MD" "$ZH_CN_AGENTS_MD" "$AGENT_YAML" "$VERSION_FILE" "$PLUGIN_JSON" "$MARKETPLACE_JSON" "$GROK_PLUGIN_JSON" "$GROK_MARKETPLACE_JSON" "$CODEX_MARKETPLACE_JSON" "$CODEX_PLUGIN_JSON" "$QODER_PLUGIN_JSON" "$OPENCODE_PACKAGE_JSON" "$OPENCODE_PACKAGE_LOCK_JSON" "$OPENCODE_ECC_HOOKS_PLUGIN" "$README_FILE" "$ROOT_ZH_CN_README_FILE" "$TR_README_FILE" "$PT_BR_README_FILE" "$ZH_CN_README_FILE" "$SELECTIVE_INSTALL_ARCHITECTURE_DOC"; do
+=======
+for FILE in "$ROOT_PACKAGE_JSON" "$PACKAGE_LOCK_JSON" "$ROOT_AGENTS_MD" "$TR_AGENTS_MD" "$ZH_CN_AGENTS_MD" "$AGENT_YAML" "$VERSION_FILE" "$PLUGIN_JSON" "$MARKETPLACE_JSON" "$GROK_PLUGIN_JSON" "$GROK_MARKETPLACE_JSON" "$CODEX_MARKETPLACE_JSON" "$CODEX_PLUGIN_JSON" "$QODER_PLUGIN_JSON" "$ANTIGRAVITY_PLUGIN_JSON" "$ANTIGRAVITY_ADAPTER_PLUGIN_JSON" "$OPENCODE_PACKAGE_JSON" "$OPENCODE_PACKAGE_LOCK_JSON" "$OPENCODE_ECC_HOOKS_PLUGIN" "$README_FILE" "$ROOT_ZH_CN_README_FILE" "$TR_README_FILE" "$PT_BR_README_FILE" "$ZH_CN_README_FILE" "$SELECTIVE_INSTALL_ARCHITECTURE_DOC" "$PI_CORE_PACKAGE_JSON"; do
+>>>>>>> upstream/main
   if [[ ! -f "$FILE" ]]; then
     echo "Error: $FILE not found"
     exit 1
@@ -175,6 +189,26 @@ update_marketplace_plugin_version() {
   ' "$file" "$VERSION"
 }
 
+<<<<<<< HEAD
+=======
+update_current_release_line() {
+  node -e '
+    const fs = require("fs");
+    const [file, version, oldVersion] = process.argv.slice(1);
+    const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const current = fs.readFileSync(file, "utf8");
+    const pattern = new RegExp(`^Current release: \\*\\*${escape(oldVersion)}\\*\\* \\(\\d{4}-\\d{2}-\\d{2}\\)\\.`, "m");
+    const date = new Date().toISOString().slice(0, 10);
+    const updated = current.replace(pattern, `Current release: **${version}** (${date}).`);
+    if (updated === current) {
+      console.error(`Error: could not update current release line in ${file}`);
+      process.exit(1);
+    }
+    fs.writeFileSync(file, updated);
+  ' "$README_FILE" "$VERSION" "$OLD_VERSION"
+}
+
+>>>>>>> upstream/main
 update_latest_release_heading() {
   local file="$1"
   local old_version="$2"
@@ -312,13 +346,23 @@ update_marketplace_plugin_version "$GROK_MARKETPLACE_JSON"
 update_codex_marketplace_version
 update_version "$CODEX_PLUGIN_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
 update_version "$QODER_PLUGIN_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
+<<<<<<< HEAD
+=======
+update_version "$ANTIGRAVITY_PLUGIN_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
+update_version "$ANTIGRAVITY_ADAPTER_PLUGIN_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
+>>>>>>> upstream/main
 update_version "$CODEX_MARKETPLACE_PLUGIN_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
 update_version "$OPENCODE_PACKAGE_JSON" "s|\"version\": *\"[^\"]*\"|\"version\": \"$VERSION\"|"
 update_package_lock_version "$OPENCODE_PACKAGE_LOCK_JSON"
 update_opencode_hook_banner_version
+<<<<<<< HEAD
 update_readme_version_row "$README_FILE" "Version" "Plugin" "Plugin" "Reference config"
 update_readme_version_row "$ZH_CN_README_FILE" "版本" "插件" "插件" "参考配置"
 update_latest_release_heading "$README_FILE" "$OLD_VERSION"
+=======
+update_current_release_line
+update_readme_version_row "$ZH_CN_README_FILE" "版本" "插件" "插件" "参考配置"
+>>>>>>> upstream/main
 update_latest_release_heading "$ROOT_ZH_CN_README_FILE" "$OLD_VERSION"
 update_latest_release_heading "$TR_README_FILE" "$OLD_VERSION"
 update_latest_release_heading "$PT_BR_README_FILE" "$OLD_VERSION"
@@ -326,6 +370,12 @@ update_latest_release_heading "$PT_BR_README_FILE" "$OLD_VERSION"
 # heading, so plugin-manifest.test.js failed on it every time.
 update_latest_release_heading "$ZH_CN_README_FILE" "$OLD_VERSION"
 update_selective_install_repo_version "$SELECTIVE_INSTALL_ARCHITECTURE_DOC"
+<<<<<<< HEAD
+=======
+# pi/core/package.json takes its version from VERSION, so rebuild the profile
+# after VERSION is bumped; build-pi-core.js --check fails on the drift otherwise.
+node scripts/build-pi-core.js
+>>>>>>> upstream/main
 
 # Verify the bumped release surface is still internally consistent before
 # writing a release commit, tag, or push.
@@ -335,7 +385,11 @@ node tests/scripts/build-opencode.test.js
 node tests/plugin-manifest.test.js
 
 # Stage, commit, tag, and push
+<<<<<<< HEAD
 git add "$ROOT_PACKAGE_JSON" "$PACKAGE_LOCK_JSON" "$ROOT_AGENTS_MD" "$TR_AGENTS_MD" "$ZH_CN_AGENTS_MD" "$AGENT_YAML" "$VERSION_FILE" "$PLUGIN_JSON" "$MARKETPLACE_JSON" "$GROK_PLUGIN_JSON" "$GROK_MARKETPLACE_JSON" "$CODEX_MARKETPLACE_JSON" "$CODEX_PLUGIN_JSON" "$QODER_PLUGIN_JSON" "$CODEX_MARKETPLACE_PLUGIN_JSON" "$OPENCODE_PACKAGE_JSON" "$OPENCODE_PACKAGE_LOCK_JSON" "$OPENCODE_ECC_HOOKS_PLUGIN" "$README_FILE" "$ROOT_ZH_CN_README_FILE" "$TR_README_FILE" "$PT_BR_README_FILE" "$ZH_CN_README_FILE" "$SELECTIVE_INSTALL_ARCHITECTURE_DOC"
+=======
+git add "$ROOT_PACKAGE_JSON" "$PACKAGE_LOCK_JSON" "$ROOT_AGENTS_MD" "$TR_AGENTS_MD" "$ZH_CN_AGENTS_MD" "$AGENT_YAML" "$VERSION_FILE" "$PLUGIN_JSON" "$MARKETPLACE_JSON" "$GROK_PLUGIN_JSON" "$GROK_MARKETPLACE_JSON" "$CODEX_MARKETPLACE_JSON" "$CODEX_PLUGIN_JSON" "$QODER_PLUGIN_JSON" "$ANTIGRAVITY_PLUGIN_JSON" "$ANTIGRAVITY_ADAPTER_PLUGIN_JSON" "$CODEX_MARKETPLACE_PLUGIN_JSON" "$OPENCODE_PACKAGE_JSON" "$OPENCODE_PACKAGE_LOCK_JSON" "$OPENCODE_ECC_HOOKS_PLUGIN" "$README_FILE" "$ROOT_ZH_CN_README_FILE" "$TR_README_FILE" "$PT_BR_README_FILE" "$ZH_CN_README_FILE" "$SELECTIVE_INSTALL_ARCHITECTURE_DOC" "$PI_CORE_DIR"
+>>>>>>> upstream/main
 git commit -m "chore: bump plugin version to $VERSION"
 
 # The source commit cannot contain its own SHA. Commit the release first,
@@ -359,6 +413,16 @@ git add "$GROK_MARKETPLACE_JSON"
 git commit -m "chore: pin Grok marketplace to release source"
 node scripts/ci/validate-grok-pin.js --release
 git tag -s "v$VERSION" -m "Release v$VERSION"
+<<<<<<< HEAD
+=======
+# Verify the signature before publishing. SSH signing
+# requires gpg.ssh.allowedSignersFile to identify the trusted signing key.
+if ! git verify-tag "v$VERSION"; then
+  echo "Error: tag v$VERSION signature verification failed; not pushing" >&2
+  git tag -d "v$VERSION" >/dev/null
+  exit 1
+fi
+>>>>>>> upstream/main
 git push origin main "v$VERSION"
 
 echo "Released v$VERSION"

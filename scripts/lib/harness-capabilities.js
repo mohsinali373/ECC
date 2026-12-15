@@ -70,13 +70,25 @@ const HARNESS_CAPABILITIES = deepFreeze([
   {
     id: 'kimi',
     label: 'Kimi Code',
+<<<<<<< HEAD
     targetIds: ['kimi'],
+=======
+    targetIds: ['kimi', 'kimi-home'],
+>>>>>>> upstream/main
     channel: 'managed-project',
     installMode: 'managed-project',
     guidedReady: true,
     availability: 'guided',
+<<<<<<< HEAD
     destination: './.kimi-code',
     scopes: [scope('project', 'kimi', './.kimi-code')],
+=======
+    destination: './.kimi-code or ~/.kimi-code',
+    scopes: [
+      scope('project', 'kimi', './.kimi-code'),
+      scope('user', 'kimi-home', '~/.kimi-code'),
+    ],
+>>>>>>> upstream/main
     hooks: hooks(
       'not-configured',
       false,
@@ -256,6 +268,26 @@ const HARNESS_CAPABILITIES = deepFreeze([
     aliases: ['vibe'],
   },
   {
+<<<<<<< HEAD
+=======
+    id: 'continue',
+    label: 'Continue CLI',
+    targetIds: ['continue'],
+    channel: 'managed-project',
+    installMode: 'managed-project',
+    guidedReady: false,
+    availability: 'advanced',
+    destination: './.continue',
+    scopes: [scope('project', 'continue', './.continue')],
+    hooks: hooks(
+      'not-configured',
+      false,
+      'ECC installs selected Agent Skills only; Continue rules, agents, prompts, MCP servers, hooks, and config.yaml are not configured.'
+    ),
+    aliases: ['cn', 'continue-cli'],
+  },
+  {
+>>>>>>> upstream/main
     id: 'hermes',
     label: 'Hermes',
     targetIds: ['hermes'],
@@ -401,6 +433,12 @@ function normalizeHarnessSelection(selection) {
   const selected = new Set();
   for (const token of tokens) {
     const normalizedToken = normalizeLookupToken(token);
+<<<<<<< HEAD
+=======
+    if (normalizedToken === 'kimi-home') {
+      throw new Error('Kimi user-home installation is available through --target kimi-home, not guided --harness selection');
+    }
+>>>>>>> upstream/main
     const menuIndex = /^\d+$/.test(normalizedToken) ? Number(normalizedToken) - 1 : -1;
     const harness = menuIndex >= 0
       ? listGuidedHarnesses()[menuIndex] || null
