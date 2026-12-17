@@ -43,7 +43,12 @@
         "grok",
         "adal",
         "mistral-vibe",
+<<<<<<< HEAD
         "continue"
+>>>>>>> upstream/main
+=======
+        "continue",
+        "atomcode"
 >>>>>>> upstream/main
       ]
     },

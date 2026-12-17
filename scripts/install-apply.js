@@ -59,6 +59,10 @@ Targets:
 <<<<<<< HEAD
 =======
   continue     - Install selected skills into ./.continue/skills/ for the Continue CLI (cn rules, agents, MCP, and hooks not configured)
+<<<<<<< HEAD
+>>>>>>> upstream/main
+=======
+  atomcode     - Install skills into ~/.atomcode/ (agents, commands, rules, and hooks not configured)
 >>>>>>> upstream/main
 
 Options:

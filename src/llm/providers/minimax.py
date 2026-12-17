@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import os
+from inspect import signature
 from typing import Any
 from urllib.parse import urlsplit
 
 from anthropic import Anthropic
+from anthropic.resources.messages import Messages
 from openai import OpenAI
 
 from llm.core.interface import (
@@ -36,9 +38,40 @@ MINIMAX_M3_MODEL = "MiniMax-M3"
 <<<<<<< HEAD
 =======
 MINIMAX_M4_MODEL = "MiniMax-M4"
+<<<<<<< HEAD
+>>>>>>> upstream/main
+=======
+MINIMAX_M4_HIGHSPEED_MODEL = "MiniMax-M4-Highspeed"
 >>>>>>> upstream/main
 DEFAULT_MINIMAX_MODEL = MINIMAX_M3_1_FLASH_MODEL
 DEFAULT_MINIMAX_ANTHROPIC_MAX_TOKENS = 16_000
+# Official text models whose temperature is fixed at 1 on every protocol:
+# https://platform.minimax.io/docs/guides/text-models-matrix.md
+_FIXED_TEMPERATURE_MODELS = frozenset(
+    model.lower()
+    for model in (
+        MINIMAX_M3_MODEL,
+        MINIMAX_M3_1_FLASH_MODEL,
+        MINIMAX_M4_MODEL,
+        MINIMAX_M4_HIGHSPEED_MODEL,
+    )
+)
+# Later anthropic SDKs removed the messages.create() keyword; send it in the
+# request body there, as the Claude provider does.
+_SDK_SUPPORTS_SAMPLING = "temperature" in signature(Messages.create).parameters
+
+
+def _requested_temperature(model: str, temperature: float) -> float | None:
+    """Return a non-default temperature to send, or None to keep the default.
+
+    Raises ValueError for a model whose documented temperature is fixed at 1,
+    before any request is sent.
+    """
+    if temperature == 1.0:
+        return None
+    if model.lower() in _FIXED_TEMPERATURE_MODELS:
+        raise ValueError(f"{model} fixes temperature at 1; use the default 1.0")
+    return temperature
 
 
 def _uses_anthropic_messages(base_url: str) -> bool:
@@ -253,8 +286,9 @@ class MiniMaxProvider(LLMProvider):
             "model": llm_input.model or self.default_model,
             "messages": [_openai_message(msg) for msg in llm_input.messages],
         }
-        if llm_input.temperature != 1.0:
-            params["temperature"] = llm_input.temperature
+        temperature = _requested_temperature(params["model"], llm_input.temperature)
+        if temperature is not None:
+            params["temperature"] = temperature
         if llm_input.max_tokens is not None:
             params["max_completion_tokens"] = llm_input.max_tokens
         if "reasoning_effort" in llm_input.metadata:
@@ -333,8 +367,11 @@ class MiniMaxProvider(LLMProvider):
         }
         if system_parts:
             params["system"] = "\n\n".join(system_parts)
-        if llm_input.temperature != 1.0:
-            params["temperature"] = llm_input.temperature
+        temperature = _requested_temperature(params["model"], llm_input.temperature)
+        if temperature is not None and _SDK_SUPPORTS_SAMPLING:
+            params["temperature"] = temperature
+        elif temperature is not None:
+            params["extra_body"] = {"temperature": temperature}
         if llm_input.tools:
             params["tools"] = [tool.to_anthropic_tool() for tool in llm_input.tools]
         for key in ("thinking", "service_tier", "output_config"):

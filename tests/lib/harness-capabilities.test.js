@@ -34,6 +34,7 @@ function runTests() {
   let failed = 0;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   if (test('represents all 19 registered targets exactly once across 17 harnesses', () => {
     const catalogTargetIds = HARNESS_CAPABILITIES.flatMap(harness => harness.targetIds);
     const adapterTargetIds = listInstallTargetAdapters().map(adapter => adapter.target);
@@ -47,6 +48,14 @@ function runTests() {
 
     assert.strictEqual(HARNESS_CAPABILITIES.length, 18);
     assert.strictEqual(new Set(catalogTargetIds).size, 21);
+>>>>>>> upstream/main
+=======
+  if (test('represents all 22 registered targets exactly once across 19 harnesses', () => {
+    const catalogTargetIds = HARNESS_CAPABILITIES.flatMap(harness => harness.targetIds);
+    const adapterTargetIds = listInstallTargetAdapters().map(adapter => adapter.target);
+
+    assert.strictEqual(HARNESS_CAPABILITIES.length, 19);
+    assert.strictEqual(new Set(catalogTargetIds).size, 22);
 >>>>>>> upstream/main
     assert.deepStrictEqual([...catalogTargetIds].sort(), [...SUPPORTED_INSTALL_TARGETS].sort());
     assert.deepStrictEqual([...catalogTargetIds].sort(), [...adapterTargetIds].sort());
@@ -251,9 +260,13 @@ function runTests() {
     const first = listHarnessCapabilities();
     first.pop();
 <<<<<<< HEAD
+<<<<<<< HEAD
     assert.strictEqual(listHarnessCapabilities().length, 17);
 =======
     assert.strictEqual(listHarnessCapabilities().length, 18);
+>>>>>>> upstream/main
+=======
+    assert.strictEqual(listHarnessCapabilities().length, 19);
 >>>>>>> upstream/main
 
     const guided = listGuidedHarnesses();

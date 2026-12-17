@@ -12,12 +12,16 @@
   },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "registryDigest": "e1ae66afd0ca1437da7cb799d413a74a8f5171f285074c9de8bbe2630dc02265",
 =======
   "registryDigest": "a6f92a9822a4f92d763b21c65a6fab0920a85bd8eb4a580b5cee4d3b9f43375c",
 >>>>>>> upstream/main
 =======
   "registryDigest": "e72e57d0c798f16260985011839b2ba85a422c5157065eb25c52282c8a1597d2",
+>>>>>>> upstream/main
+=======
+  "registryDigest": "62171dadfca0b3290825d8c55bc11a0248d4eff0806bbbce4502f61f17cd2a60",
 >>>>>>> upstream/main
   "schemaVersion": 1,
   "triggers": {
