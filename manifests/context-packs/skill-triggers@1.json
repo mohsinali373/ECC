@@ -14,6 +14,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   "registryDigest": "e1ae66afd0ca1437da7cb799d413a74a8f5171f285074c9de8bbe2630dc02265",
 =======
   "registryDigest": "a6f92a9822a4f92d763b21c65a6fab0920a85bd8eb4a580b5cee4d3b9f43375c",
@@ -26,6 +27,9 @@
 >>>>>>> upstream/main
 =======
   "registryDigest": "e8a7df29cc53af6d115aad40f3a30371f23f902dbaf1bee093d59580996f6eec",
+>>>>>>> upstream/main
+=======
+  "registryDigest": "5dba37944b43a577e29a062d8f1941e9008c03db41385bc4275a5de7772410d7",
 >>>>>>> upstream/main
   "schemaVersion": 1,
   "triggers": {
